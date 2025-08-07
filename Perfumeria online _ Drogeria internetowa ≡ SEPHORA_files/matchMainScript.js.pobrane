@@ -1,0 +1,159 @@
+try{
+var BTF = new function(){
+
+this.setCookie = function(c, v, exp, enc) {
+var expires = '';
+if (exp > 0) {
+var now = new Date();
+now.setDate(now.getDate() + exp);
+expires = '; expires=' + now.toGMTString();
+}
+document.cookie = c + '=' + (enc ? encodeURIComponent(v) : v) + expires + '; path=/;'
+};
+
+var BT_Debug = {
+verbose: 0,
+debug: function(s) { if (this.verbose) try { /*alert(s);*/ console.debug(s); } catch(e) {}},
+setVerbose: function(v) { this.verbose = v; }
+};
+BT_Debug.debug('debug is ON');
+
+var BT_Conf = new function() { 
+this.TIME = new Date().getTime();
+this.BTF_API = 'https://acdc.api.dmp.nsaudience.pl/frontend/api/';
+this.FINAL_SCRIPT_URI = this.BTF_API + 'sendData.js';
+this.PART_SIZE = 1000;
+this.GATHERING_DELAY = 2000;
+this.SENDING_INTERVAL = 250;
+this.TIME_SPENT_PERIOD = 10000;
+this.TIME_SPENT_COUNT = 10;
+this.guid = function () {
+    function _p8(s) {
+        var p = (Math.random().toString(16)+"000000000").substr(2,8);
+        return s ? "-" + p.substr(0,4) + "-" + p.substr(4,4) : p ;
+    }
+    return _p8() + _p8(1) + _p8(1) + _p8();
+};
+this.EID = this.guid();
+this.BOOT = {sourceId: 'dc', acdc: 'sephora', ad_event_type: 'lead', konwersja: '0'};
+};
+
+var BT_Utils=new function() {
+    this.parametersToString=function(parametersMap) {
+        function singleParamToString(paramName, paramValue) {
+            return paramValue ? '&' + encodeURIComponent(paramName) + '=' + encodeURIComponent(paramValue) : '';
+        }
+
+        var result = '';
+        for (var param in parametersMap) {
+            if (parametersMap.hasOwnProperty(param)) {
+                var value = parametersMap[param];
+                if ((value === null) || (value === undefined)) {
+                    continue;
+                }
+
+                if (value instanceof Array) {
+                    for (var i = 0; i < value.length; i++) {
+                        result += singleParamToString(param, value[i]);
+                    }
+                }
+                else {
+                    result += singleParamToString(param, value);
+                }
+            }
+        }
+        return result;
+    };
+
+	this.loadScript_=function(s) {
+		var e = document.createElement('script');
+		e.type = 'text/javascript';
+		e.referrerPolicy = "no-referrer-when-downgrade";
+		e.src = s;
+		e.async = true;
+		document.body.appendChild(e);
+	};
+
+	this.loadScript=function(p) {
+        p = ((p === null) || (p === undefined)) ? '' : p;
+        this.loadScript_(BT_Conf.FINAL_SCRIPT_URI + '?' + this.parametersToString({eid: BT_Conf.EID, time: BT_Conf.TIME}).substr(1) + p);
+	};
+
+	this.go=function(extractor) {
+		setTimeout(function(){ extractor.run(); }, BT_Conf.GATHERING_DELAY);
+	};
+};
+var currentScript = document.currentScript;
+
+this.site = {
+	getURL : function() {
+		try {
+			return window.top.location.href;
+		} catch(e) {
+			if(window.parent == window.top) {
+				return document.referrer;
+			}
+		}
+	},
+	getReferrer : function() {
+		try {
+			return window.top.document.referrer;
+		} catch(e) { }
+	},
+	run : function() {
+		var parameters = {};
+		parameters.sourceId = BT_Conf.BOOT.sourceId;
+		parameters.acdc = BT_Conf.BOOT.acdc;
+		parameters.konwersja = BT_Conf.BOOT.konwersja;
+		parameters.user_agent = navigator.userAgent;
+		parameters.ad_event_type = "lead";
+		parameters.script = "1";
+		parameters.top = window.self == window.top ? "1" : "0";
+
+		function getParameters() {
+			parameters.script_event_no = (parameters.script_event_no || 0) + 1;
+			return parameters;
+		}
+
+		try {
+			window.top.location.href;
+			parameters.top_access = "1";
+		} catch(e) {
+			parameters.top_access = "0";
+		}
+
+		var pageUrl = this.getURL();
+		if(pageUrl) {
+			parameters.url = decodeURIComponent(pageUrl);
+		}
+
+		var referrer = this.getReferrer();
+		if(referrer) {
+			parameters.referrer = decodeURIComponent(referrer);
+		}
+
+                BT_Utils.loadScript(BT_Utils.parametersToString(getParameters()));
+
+		// time spent on page
+		var sendTSoP = function() {
+			parameters.time_on_page = Math.round((new Date().getTime() - BT_Conf.TIME) / 1000);
+			var url = BT_Conf.FINAL_SCRIPT_URI + '?' + BT_Utils.parametersToString({eid: BT_Conf.EID, time: BT_Conf.TIME}).substr(1) + BT_Utils.parametersToString(getParameters());
+			navigator.sendBeacon(url);
+		}
+		window.addEventListener("unload", sendTSoP);
+                // cookieSync
+                (function(url, name){
+                        var e = document.createElement('iframe');
+                        e.name = name;
+                        e.style.display = 'none';
+                        (e || e.frameElement).style.cssText = 'width: 0; height: 0; border: 0';
+                        e.src = url;
+                        document.body.appendChild(e);
+                })('https://atm.api.dmp.nsaudience.pl/frontend/api/matchSale.api');
+	}
+};
+
+BT_Utils.go(this.site);
+
+};
+} catch(e) {}
