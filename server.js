@@ -32,8 +32,29 @@ app.use('/Perfumeria online _ Drogeria internetowa ≡ SEPHORA_files',
   })
 );
 
-// Serve the main HTML file on root path
+// Serve the iframe wrapper for Builder.io
 app.get('/', (req, res) => {
+  try {
+    const htmlPath = path.join(__dirname, 'index.html');
+
+    if (!fs.existsSync(htmlPath)) {
+      return res.status(404).send('Iframe HTML file not found');
+    }
+
+    const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.send(htmlContent);
+
+    console.log('✅ Successfully served iframe wrapper');
+  } catch (error) {
+    console.error('❌ Error serving iframe wrapper:', error);
+    res.status(500).send('Error loading page');
+  }
+});
+
+// Serve the original Sephora HTML on /sephora path
+app.get('/sephora', (req, res) => {
   try {
     const htmlPath = path.join(__dirname, 'Perfumeria online _ Drogeria internetowa ≡ SEPHORA.html');
 
@@ -53,9 +74,9 @@ app.get('/', (req, res) => {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.send(htmlContent);
 
-    console.log('✅ Successfully served main page');
+    console.log('✅ Successfully served original Sephora page');
   } catch (error) {
-    console.error('❌ Error serving main page:', error);
+    console.error('❌ Error serving Sephora page:', error);
     res.status(500).send('Error loading page');
   }
 });
