@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mineraluxe - 24-Hour Hydration Complex | Basalt Skincare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=PT+Mono:wght@400&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Geist', sans-serif;
+            background: white;
+            color: #000;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: #000000;
+            color: white;
+            padding: 20px 0;
+            border-bottom: 3px solid #28a745;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #28a745;
+        }
+
+        .product-hero {
+            padding: 100px 0;
+            background: #f8f9fa;
+            border-bottom: 2px solid #000000;
+        }
+
+        .product-hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #000000;
+        }
+
+        .product-info h1 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #000000;
+        }
+
+        .product-subtitle {
+            font-size: 24px;
+            color: #28a745;
+            margin-bottom: 24px;
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+        }
+
+        .product-price {
+            font-size: 36px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 32px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .free-sample-banner {
+            background: #28a745;
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .free-sample-banner h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .cta-button {
+            background: #000000;
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'PT Mono', monospace;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #28a745;
+            transform: translateY(-2px);
+        }
+
+        .product-details {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 60px;
+        }
+
+        .detail-card {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+        }
+
+        .detail-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #000000;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .detail-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ingredients-list li {
+            background: #28a745;
+            color: white;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-family: 'PT Mono', monospace;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .clinical-results {
+            background: #000000;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .result-item {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            border: 2px solid #28a745;
+        }
+
+        .result-number {
+            font-size: 48px;
+            font-weight: 600;
+            color: #28a745;
+            margin-bottom: 16px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .result-text {
+            font-size: 16px;
+            color: white;
+        }
+
+        .how-to-use {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .step {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+            text-align: center;
+        }
+
+        .step-number {
+            background: #28a745;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 auto 20px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .footer {
+            background: #000000;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .product-hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .product-info h1 {
+                font-size: 32px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Basalt</a>
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-hero">
+            <div class="container">
+                <div class="product-hero-content">
+                    <div>
+                        <img 
+                            src="https://framerusercontent.com/images/EKPhFpbKX5pKMDeDeyw2xxi4r4.jpg?scale-down-to=1024"
+                            alt="Mineraluxe 24-Hour Hydration Complex"
+                            class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h1>Mineraluxe</h1>
+                        <p class="product-subtitle">24-Hour Hydration Complex</p>
+                        <div class="product-price">$29.00</div>
+                        
+                        <div class="free-sample-banner">
+                            <h3>Try Mineraluxe Absolutely FREE</h3>
+                            <p>10-day sample kit with zero purchase obligation</p>
+                        </div>
+                        
+                        <a href="#" class="cta-button">Get Free Sample Now</a>
+                        
+                        <p style="margin-top: 16px; font-size: 14px; color: #666; font-family: 'PT Mono', monospace;">
+                            No purchase required • Express worldwide delivery
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-details">
+            <div class="container">
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h3>Time-Release Technology</h3>
+                        <p>
+                            Mineraluxe features groundbreaking time-release mineral technology that continuously delivers hydration 
+                            for 24+ hours. Unlike traditional moisturizers that provide temporary relief, our smart formulation 
+                            creates moisture reservoirs within your skin that release hydration as needed.
+                        </p>
+                        <p>
+                            This innovative approach ensures your skin remains optimally hydrated throughout the day and night, 
+                            adapting to environmental changes and your skin's natural rhythms. The result is consistently 
+                            comfortable, supple skin that never feels tight or dry.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Lightweight Daily Formula</h3>
+                        <p>
+                            Despite its powerful hydrating properties, Mineraluxe maintains a remarkably lightweight texture 
+                            that absorbs instantly without leaving any residue. Perfect for all skin types, including oily 
+                            and combination skin that needs hydration without heaviness.
+                        </p>
+                        <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Increases moisture retention by 92% for 24+ hours
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Strengthens skin barrier function by 76%
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Reduces appearance of fine lines and wrinkles
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Provides immediate plumping and smoothing effects
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Advanced Peptide Complex</h3>
+                        <p>
+                            Our exclusive peptide blend works synergistically with mineral salts to promote collagen synthesis 
+                            and cellular renewal. These bioactive compounds penetrate deep into skin layers to:
+                        </p>
+                        <ul class="ingredients-list">
+                            <li>Copper Peptides - Stimulate collagen production and healing</li>
+                            <li>Palmitoyl Tripeptide-1 - Smooth fine lines and wrinkles</li>
+                            <li>Hexapeptide-8 - Reduce muscle contractions (Botox-like effect)</li>
+                            <li>Mineral Salt Complex - Restore electrolyte balance</li>
+                            <li>Hyaluronic Acid Spheres - Provide multi-level hydration</li>
+                            <li>Ceramide Blend - Repair and strengthen skin barrier</li>
+                            <li>Botanical Extract Matrix - Soothe and protect</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Universal Skin Compatibility</h3>
+                        <p>
+                            Mineraluxe's pH-balanced formula (5.5) respects your skin's natural acid mantle while delivering 
+                            therapeutic benefits. Extensive dermatological testing confirms safety and efficacy across all 
+                            skin types and conditions.
+                        </p>
+                        <p>
+                            The non-comedogenic formula won't clog pores, making it ideal for acne-prone skin. Meanwhile, 
+                            its rich mineral content provides the nourishment that mature or dry skin craves. This versatility 
+                            makes Mineraluxe the perfect choice for households with different skin types.
+                        </p>
+                        <p style="margin-top: 20px; padding: 16px; background: #28a745; color: white; border-radius: 8px; font-size: 14px;">
+                            <strong>Pregnancy & Nursing Safe:</strong> Formulated without retinoids, salicylic acid, or other 
+                            ingredients of concern during pregnancy and breastfeeding.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Environmental Protection</h3>
+                        <p>
+                            Beyond hydration, Mineraluxe creates an invisible protective barrier against environmental aggressors. 
+                            Our antioxidant complex shields skin from pollution, blue light, and oxidative stress that 
+                            accelerate aging and dehydration.
+                        </p>
+                        <p>
+                            The formula includes natural UV protection factors that provide light defense against incidental 
+                            sun exposure, though we recommend using dedicated SPF for extended outdoor activities.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Makeup-Friendly Base</h3>
+                        <p>
+                            Mineraluxe serves as an exceptional makeup primer, creating a smooth, hydrated canvas that helps 
+                            foundation apply evenly and last longer. The formula's quick absorption means no waiting time 
+                            between skincare and makeup application.
+                        </p>
+                        <p>
+                            Professional makeup artists recommend Mineraluxe for its ability to prevent makeup from clinging 
+                            to dry patches while maintaining a natural, non-greasy finish that photographs beautifully.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="clinical-results">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: white;">Clinical Results</h2>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="result-number">92%</div>
+                        <div class="result-text">Increase in moisture retention lasting 24+ hours</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">76%</div>
+                        <div class="result-text">Improvement in skin barrier function after 14 days</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">88%</div>
+                        <div class="result-text">Reduction in visible signs of aging and fine lines</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">95%</div>
+                        <div class="result-text">User satisfaction with long-lasting hydration</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-to-use">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000;">How to Use Mineraluxe</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Morning</h3>
+                        <p>Apply to clean, dry skin each morning. Use 1-2 pumps for face and neck.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Massage</h3>
+                        <p>Gently massage in upward motions until fully absorbed. No waiting time needed.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Layer</h3>
+                        <p>Follow with SPF during the day or use alone in the evening routine.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Enjoy</h3>
+                        <p>Experience 24+ hours of continuous hydration and comfort.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 60px; padding: 40px; background: #000000; border-radius: 16px; color: white;">
+                    <h3 style="font-size: 24px; margin-bottom: 20px;">Perfect Daily Hydration Awaits</h3>
+                    <p style="font-size: 18px; margin-bottom: 30px;">
+                        Experience the difference of 24-hour hydration technology with our complimentary 10-day sample. 
+                        Discover why thousands trust Mineraluxe for their daily moisture needs.
+                    </p>
+                    <a href="#" class="cta-button" style="background: #28a745; color: white;">
+                        Order Free 10-Day Sample
+                    </a>
+                    <p style="margin-top: 16px; font-size: 14px; color: #ccc; font-family: 'PT Mono', monospace;">
+                        Zero purchase obligation • Express delivery • Available worldwide
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Basalt Skincare - All Rights Reserved</p>
+        </div>
+    </footer>
+</body>
+</html>
