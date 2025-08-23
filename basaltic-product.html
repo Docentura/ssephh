@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basaltic - Deep Purification Volcanic Mask | Basalt Skincare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=PT+Mono:wght@400&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Geist', sans-serif;
+            background: white;
+            color: #000;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: #000000;
+            color: white;
+            padding: 20px 0;
+            border-bottom: 3px solid #28a745;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #28a745;
+        }
+
+        .product-hero {
+            padding: 100px 0;
+            background: #f8f9fa;
+            border-bottom: 2px solid #000000;
+        }
+
+        .product-hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #000000;
+        }
+
+        .product-info h1 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #000000;
+        }
+
+        .product-subtitle {
+            font-size: 24px;
+            color: #28a745;
+            margin-bottom: 24px;
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+        }
+
+        .product-price {
+            font-size: 36px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 32px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .free-sample-banner {
+            background: #28a745;
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .free-sample-banner h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .cta-button {
+            background: #000000;
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'PT Mono', monospace;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #28a745;
+            transform: translateY(-2px);
+        }
+
+        .product-details {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 60px;
+        }
+
+        .detail-card {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+        }
+
+        .detail-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #000000;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .detail-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ingredients-list li {
+            background: #28a745;
+            color: white;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-family: 'PT Mono', monospace;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .clinical-results {
+            background: #000000;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .result-item {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            border: 2px solid #28a745;
+        }
+
+        .result-number {
+            font-size: 48px;
+            font-weight: 600;
+            color: #28a745;
+            margin-bottom: 16px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .result-text {
+            font-size: 16px;
+            color: white;
+        }
+
+        .how-to-use {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .step {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+            text-align: center;
+        }
+
+        .step-number {
+            background: #28a745;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 auto 20px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .footer {
+            background: #000000;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .product-hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .product-info h1 {
+                font-size: 32px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Basalt</a>
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-hero">
+            <div class="container">
+                <div class="product-hero-content">
+                    <div>
+                        <img 
+                            src="https://framerusercontent.com/images/tNAp07LRPUtEkhymSWBIRkBXHjs.jpg?scale-down-to=1024"
+                            alt="Basaltic Deep Purification Volcanic Mask"
+                            class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h1>Basaltic</h1>
+                        <p class="product-subtitle">Deep Purification Volcanic Mask</p>
+                        <div class="product-price">$39.00</div>
+                        
+                        <div class="free-sample-banner">
+                            <h3>Try Basaltic Absolutely FREE</h3>
+                            <p>7-day sample with 24-48h express delivery - no purchase required</p>
+                        </div>
+                        
+                        <a href="#" class="cta-button">Get Free Sample Now</a>
+                        
+                        <p style="margin-top: 16px; font-size: 14px; color: #666; font-family: 'PT Mono', monospace;">
+                            FREE express shipping to 180+ countries • No commitments
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-details">
+            <div class="container">
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h3>Volcanic Clay Power</h3>
+                        <p>
+                            Basaltic harnesses the purifying power of authentic volcanic clay sourced from active volcanic regions. 
+                            This premium clay has been naturally enriched with over 60 trace minerals through millennia of 
+                            geological processes, creating the ultimate detoxifying experience for your skin.
+                        </p>
+                        <p>
+                            Unlike synthetic clays, our volcanic clay maintains its natural ionic charge, allowing it to act like 
+                            a magnet for impurities, toxins, and excess sebum. Each application delivers a deep-cleansing treatment 
+                            that rivals professional spa facials.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Proven Results</h3>
+                        <p>
+                            Clinical testing shows remarkable improvements in skin clarity and texture with regular use of Basaltic. 
+                            Our proprietary blend works at the cellular level to:
+                        </p>
+                        <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Reduce pore appearance by 73% in just 14 days
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Remove 94% of surface impurities and excess oil
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Improve skin texture and smoothness by 81%
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Maintain natural moisture balance without stripping
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Advanced Mineral Complex</h3>
+                        <p>
+                            Basaltic's unique formulation combines multiple types of purifying elements to create a 
+                            comprehensive skin treatment:
+                        </p>
+                        <ul class="ingredients-list">
+                            <li>Volcanic Clay (Bentonite) - Deep pore cleansing and detoxification</li>
+                            <li>Dead Sea Mineral Salts - Skin barrier repair and hydration</li>
+                            <li>Activated Charcoal Extract - Toxin absorption and blackhead removal</li>
+                            <li>Kaolin Clay - Gentle exfoliation and oil absorption</li>
+                            <li>Zinc Oxide - Anti-inflammatory and healing properties</li>
+                            <li>Green Tea Extract - Antioxidant protection and soothing</li>
+                            <li>Aloe Vera - Hydration and irritation prevention</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Perfect for Problem Skin</h3>
+                        <p>
+                            Basaltic is specifically formulated for skin that needs deep purification. Whether you struggle with 
+                            acne, blackheads, enlarged pores, or excess oil production, this mask provides targeted treatment 
+                            without over-drying or irritation.
+                        </p>
+                        <p>
+                            The mask's smart mineral technology adapts to your skin's needs - drawing out excess oil from oily areas 
+                            while maintaining hydration in drier zones. This balanced approach ensures comfortable treatment for all skin types.
+                        </p>
+                        <p style="margin-top: 20px; padding: 16px; background: #28a745; color: white; border-radius: 8px; font-size: 14px;">
+                            <strong>Sensitive Skin Safe:</strong> Despite its powerful purifying action, Basaltic is gentle enough 
+                            for sensitive skin when used as directed (1-2 times per week).
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Sustainable & Ethical</h3>
+                        <p>
+                            Our volcanic clay is ethically sourced from sustainable volcanic sites with minimal environmental impact. 
+                            We work directly with local communities to ensure fair trade practices and environmental preservation.
+                        </p>
+                        <p>
+                            The packaging is 100% recyclable, and we offset our carbon footprint through verified environmental programs. 
+                            When you choose Basaltic, you're supporting both your skin's health and environmental responsibility.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Professional Quality</h3>
+                        <p>
+                            Basaltic delivers spa-quality results in the comfort of your home. Our mask contains the same concentration 
+                            of active minerals found in luxury spa treatments, but at a fraction of the cost.
+                        </p>
+                        <p>
+                            Each jar provides 15-20 full-face applications, making it an excellent value for professional-grade skincare. 
+                            The mask's thick, creamy texture ensures even application and comfortable wear during treatment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="clinical-results">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: white;">Clinical Results</h2>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="result-number">73%</div>
+                        <div class="result-text">Reduction in pore appearance after 14 days of use</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">94%</div>
+                        <div class="result-text">Removal of surface impurities and excess oil per application</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">81%</div>
+                        <div class="result-text">Improvement in skin texture and smoothness</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">89%</div>
+                        <div class="result-text">Of users reported clearer, more refined skin</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-to-use">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000;">How to Use Basaltic</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Prepare</h3>
+                        <p>Cleanse skin thoroughly and pat dry. Tie back hair and avoid the eye area.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Apply</h3>
+                        <p>Apply a thin, even layer to face and neck. Avoid eyes, lips, and hairline.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Wait</h3>
+                        <p>Leave on for 10-15 minutes until completely dry. You'll feel a gentle tightening sensation.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Remove</h3>
+                        <p>Rinse thoroughly with warm water and follow with your favorite moisturizer.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 60px; padding: 40px; background: #000000; border-radius: 16px; color: white;">
+                    <h3 style="font-size: 24px; margin-bottom: 20px;">Experience Deep Purification</h3>
+                    <p style="font-size: 18px; margin-bottom: 30px;">
+                        Try Basaltic risk-free with our 7-day sample. Experience professional-grade purification 
+                        and see the difference volcanic minerals can make for your skin.
+                    </p>
+                    <a href="#" class="cta-button" style="background: #28a745; color: white;">
+                        Order Free 7-Day Sample
+                    </a>
+                    <p style="margin-top: 16px; font-size: 14px; color: #ccc; font-family: 'PT Mono', monospace;">
+                        24-48h express delivery • No purchase required • Available worldwide
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Basalt Skincare - All Rights Reserved</p>
+        </div>
+    </footer>
+</body>
+</html>
