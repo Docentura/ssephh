@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claro - Advanced Brightening Serum | Basalt Skincare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=PT+Mono:wght@400&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Geist', sans-serif;
+            background: white;
+            color: #000;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: #000000;
+            color: white;
+            padding: 20px 0;
+            border-bottom: 3px solid #28a745;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #28a745;
+        }
+
+        .product-hero {
+            padding: 100px 0;
+            background: #f8f9fa;
+            border-bottom: 2px solid #000000;
+        }
+
+        .product-hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #000000;
+        }
+
+        .product-info h1 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #000000;
+        }
+
+        .product-subtitle {
+            font-size: 24px;
+            color: #28a745;
+            margin-bottom: 24px;
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+        }
+
+        .product-price {
+            font-size: 36px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 32px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .free-sample-banner {
+            background: #28a745;
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .free-sample-banner h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .cta-button {
+            background: #000000;
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'PT Mono', monospace;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #28a745;
+            transform: translateY(-2px);
+        }
+
+        .product-details {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 60px;
+        }
+
+        .detail-card {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+        }
+
+        .detail-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #000000;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .detail-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ingredients-list li {
+            background: #28a745;
+            color: white;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-family: 'PT Mono', monospace;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .clinical-results {
+            background: #000000;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .result-item {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            border: 2px solid #28a745;
+        }
+
+        .result-number {
+            font-size: 48px;
+            font-weight: 600;
+            color: #28a745;
+            margin-bottom: 16px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .result-text {
+            font-size: 16px;
+            color: white;
+        }
+
+        .how-to-use {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .step {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+            text-align: center;
+        }
+
+        .step-number {
+            background: #28a745;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 auto 20px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .footer {
+            background: #000000;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .product-hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .product-info h1 {
+                font-size: 32px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Basalt</a>
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-hero">
+            <div class="container">
+                <div class="product-hero-content">
+                    <div>
+                        <img 
+                            src="https://framerusercontent.com/images/3LsPLOroRlhjNPhPVho888gc.jpg?scale-down-to=1024"
+                            alt="Claro Advanced Brightening Serum"
+                            class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h1>Claro</h1>
+                        <p class="product-subtitle">Advanced Brightening Serum</p>
+                        <div class="product-price">$79.00</div>
+                        
+                        <div class="free-sample-banner">
+                            <h3>Try Claro Absolutely FREE</h3>
+                            <p>14-day sample with express worldwide delivery - no purchase required</p>
+                        </div>
+                        
+                        <a href="#" class="cta-button">Get Free Sample Now</a>
+                        
+                        <p style="margin-top: 16px; font-size: 14px; color: #666; font-family: 'PT Mono', monospace;">
+                            FREE worldwide shipping • No commitments • Cancel anytime
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-details">
+            <div class="container">
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h3>Revolutionary Formula</h3>
+                        <p>
+                            Claro represents a breakthrough in skincare science, combining 15% stabilized vitamin C with rare volcanic ash micro-particles 
+                            sourced from pristine volcanic regions. This unique dual-action formula provides both immediate brightening effects 
+                            and long-term cellular renewal.
+                        </p>
+                        <p>
+                            The volcanic ash component offers gentle yet effective exfoliation, removing dead skin cells and promoting natural cell turnover. 
+                            Meanwhile, the high-concentration vitamin C penetrates deep into skin layers to target hyperpigmentation at its source.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Key Benefits</h3>
+                        <p>
+                            Experience visible transformation within just 7-14 days of consistent use. Claro's advanced formulation 
+                            addresses multiple skin concerns simultaneously:
+                        </p>
+                        <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Reduces dark spots and hyperpigmentation by 67%
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Increases skin hydration levels by 84%
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Improves overall skin brightness and radiance
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Smooths skin texture and minimizes pore appearance
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Premium Ingredients</h3>
+                        <p>
+                            Every ingredient in Claro is carefully selected for maximum efficacy and skin compatibility. 
+                            Our formulation team spent over 18 months perfecting this blend:
+                        </p>
+                        <ul class="ingredients-list">
+                            <li>Vitamin C (L-Ascorbic Acid) 15% - Antioxidant protection and brightening</li>
+                            <li>Volcanic Ash Micro-Particles - Gentle exfoliation and mineral infusion</li>
+                            <li>Hyaluronic Acid Complex - Deep hydration and plumping</li>
+                            <li>Niacinamide 5% - Pore refinement and oil regulation</li>
+                            <li>Peptide Blend - Collagen synthesis and anti-aging</li>
+                            <li>Botanical Extracts - Soothing and calming properties</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Suitable For All Skin Types</h3>
+                        <p>
+                            Claro's gentle yet effective formula has been dermatologist-tested and proven safe for all skin types, 
+                            including sensitive skin. Our pH-balanced formula (5.5-6.0) respects your skin's natural barrier function.
+                        </p>
+                        <p>
+                            Whether you have oily, dry, combination, or sensitive skin, Claro adapts to your skin's unique needs. 
+                            The lightweight, non-comedogenic formula absorbs quickly without leaving residue or causing irritation.
+                        </p>
+                        <p style="margin-top: 20px; padding: 16px; background: #28a745; color: white; border-radius: 8px; font-size: 14px;">
+                            <strong>Pregnancy Safe:</strong> Claro is formulated without retinoids, hydroquinone, or other ingredients 
+                            of concern during pregnancy and breastfeeding.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="clinical-results">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: white;">Clinical Results</h2>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="result-number">67%</div>
+                        <div class="result-text">Reduction in dark spots and hyperpigmentation after 14 days</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">84%</div>
+                        <div class="result-text">Increase in skin hydration levels measured after 7 days</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">92%</div>
+                        <div class="result-text">Of users reported visibly brighter, more radiant skin</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">100%</div>
+                        <div class="result-text">Dermatologist-tested and approved for all skin types</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-to-use">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000;">How to Use Claro</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Cleanse</h3>
+                        <p>Start with clean, dry skin. Use your regular cleanser and pat dry with a clean towel.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Apply</h3>
+                        <p>Apply 2-3 drops of Claro to face and neck. Gently massage in upward circular motions.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Wait</h3>
+                        <p>Allow 2-3 minutes for complete absorption before applying moisturizer or sunscreen.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Protect</h3>
+                        <p>Always follow with SPF 30+ during the day. Use morning and evening for best results.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 60px; padding: 40px; background: #000000; border-radius: 16px; color: white;">
+                    <h3 style="font-size: 24px; margin-bottom: 20px;">Ready to Experience Claro?</h3>
+                    <p style="font-size: 18px; margin-bottom: 30px;">
+                        Try Claro risk-free for 14 days with our complimentary sample program. 
+                        See the results for yourself before making any commitment.
+                    </p>
+                    <a href="#" class="cta-button" style="background: #28a745; color: white;">
+                        Order Free 14-Day Sample
+                    </a>
+                    <p style="margin-top: 16px; font-size: 14px; color: #ccc; font-family: 'PT Mono', monospace;">
+                        Express worldwide delivery • No purchase required • No commitments
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Basalt Skincare - All Rights Reserved</p>
+        </div>
+    </footer>
+</body>
+</html>
