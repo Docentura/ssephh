@@ -2804,7 +2804,17 @@
     </div>
 
     <script>
-        let cart = [];
+        // Load cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('basketCart')) || [];
+
+        // Update cart display on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+        });
+
+        function saveCart() {
+            localStorage.setItem('basketCart', JSON.stringify(cart));
+        }
 
         function addToCart(id, name, price, image) {
             const existingItem = cart.find(item => item.id === id);
@@ -2814,6 +2824,7 @@
                 cart.push({ id, name, price, image, quantity: 1 });
             }
             updateCartDisplay();
+            saveCart();
             showCartNotification();
         }
 
@@ -2841,12 +2852,14 @@
             });
 
             updateCartDisplay();
+            saveCart();
             showCartNotification('All 3 products added! Bundle discount applied!');
         }
 
         function removeFromCart(id) {
             cart = cart.filter(item => item.id !== id);
             updateCartDisplay();
+            saveCart();
         }
 
         function updateCartDisplay() {
