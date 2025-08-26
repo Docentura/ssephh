@@ -80,7 +80,7 @@
             background: #28a745;
             color: white;
             border: none;
-            padding: 12px 24px;
+            padding: 16px 24px;
             border-radius: 8px;
             font-size: 14px;
             font-weight: 600;
@@ -91,11 +91,43 @@
             margin-top: 12px;
             display: block;
             width: 100%;
+            min-height: 50px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
 
         .add-to-cart-btn:hover {
             background: #000;
             transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Desktop improvements */
+        @media (min-width: 768px) {
+            .products-grid {
+                gap: 32px;
+                padding: 0 20px;
+            }
+
+            .product-card {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .add-to-cart-btn {
+                font-size: 16px;
+                padding: 18px 28px;
+                min-height: 56px;
+            }
+
+            .product-info {
+                height: auto;
+                margin-bottom: 16px;
+            }
+
+            .product-name, .product-price {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
         }
 
         .main-container {
