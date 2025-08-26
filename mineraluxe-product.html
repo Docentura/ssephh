@@ -554,7 +554,7 @@
                                     <li style="margin-bottom: 12px;">✓ Dry: Deep, long-lasting hydration</li>
                                     <li style="margin-bottom: 12px;">✓ Combination: Balances different zones</li>
                                     <li style="margin-bottom: 12px;">✓ Sensitive: Hypoallergenic, gentle ingredients</li>
-                                    <li style="margin-bottom: 12px;">✓ Mature: Anti-aging peptides included</li>
+                                    <li style="margin-bottom: 12px;">�� Mature: Anti-aging peptides included</li>
                                     <li>✓ Normal: Maintains optimal moisture levels</li>
                                 </ul>
                             </div>
@@ -1464,7 +1464,17 @@
     </div>
 
     <script>
-        let cart = [];
+        // Load cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('basketCart')) || [];
+
+        // Update cart display on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+        });
+
+        function saveCart() {
+            localStorage.setItem('basketCart', JSON.stringify(cart));
+        }
 
         function addToCart(id, name, price, image) {
             const existingItem = cart.find(item => item.id === id);
@@ -1474,6 +1484,7 @@
                 cart.push({ id, name, price, image, quantity: 1 });
             }
             updateCartDisplay();
+            saveCart();
             showCartNotification();
         }
 
@@ -1496,6 +1507,7 @@
         function removeFromCart(id) {
             cart = cart.filter(item => item.id !== id);
             updateCartDisplay();
+            saveCart();
         }
 
         function updateCartDisplay() {
