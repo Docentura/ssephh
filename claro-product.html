@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claro - Advanced Brightening Serum | Basalt Skincare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=PT+Mono:wght@400&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Cart System Styles */
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #000;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .cart-icon:hover {
+            background: #28a745;
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .cart-dropdown {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            background: white;
+            border: 3px solid #000;
+            border-radius: 12px;
+            width: 400px;
+            max-height: 500px;
+            overflow-y: auto;
+            z-index: 999;
+            display: none;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 2px solid #000;
+            background: #f8f9fa;
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .cart-item-price {
+            color: #28a745;
+            font-weight: 600;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .cart-remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cart-total {
+            padding: 20px;
+            border-top: 2px solid #000;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .cart-checkout {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .add-to-cart-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'PT Mono', monospace;
+            margin-right: 16px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #000;
+            transform: translateY(-2px);
+        }
+
+        body {
+            font-family: 'Geist', sans-serif;
+            background: black;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: #000000;
+            color: white;
+            padding: 20px 0;
+            border-bottom: 3px solid #28a745;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #28a745;
+        }
+
+        .product-hero {
+            padding: 100px 0;
+            background: #f8f9fa;
+            border-bottom: 2px solid #000000;
+        }
+
+        .product-hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #000000;
+        }
+
+        .product-info h1 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #000000;
+        }
+
+        .product-subtitle {
+            font-size: 24px;
+            color: #28a745;
+            margin-bottom: 24px;
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+        }
+
+        .product-price {
+            font-size: 36px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 32px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .free-sample-banner {
+            background: #28a745;
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .free-sample-banner h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .cta-button {
+            background: #000000;
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'PT Mono', monospace;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #28a745;
+            transform: translateY(-2px);
+        }
+
+        .product-details {
+            padding: 100px 0;
+            background: black;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 60px;
+        }
+
+        .detail-card {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+        }
+
+        .detail-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #000000;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .detail-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ingredients-list li {
+            background: #28a745;
+            color: white;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-family: 'PT Mono', monospace;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .clinical-results {
+            background: #000000;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .result-item {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            border: 2px solid #28a745;
+        }
+
+        .result-number {
+            font-size: 48px;
+            font-weight: 600;
+            color: #28a745;
+            margin-bottom: 16px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .result-text {
+            font-size: 16px;
+            color: white;
+        }
+
+        .how-to-use {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .step {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+            text-align: center;
+        }
+
+        .step-number {
+            background: #28a745;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 auto 20px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .footer {
+            background: #000000;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .product-hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .product-info h1 {
+                font-size: 32px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Basalt</a>
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="claro-product.html" class="nav-link" style="color: #28a745;">Claro</a>
+                    <a href="basaltic-product.html" class="nav-link">Basaltic</a>
+                    <a href="mineraluxe-product.html" class="nav-link">Mineraluxe</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-hero">
+            <div class="container">
+                <div class="product-hero-content">
+                    <div>
+                        <img 
+                            src="https://framerusercontent.com/images/3LsPLOroRlhjNPhPVho888gc.jpg?scale-down-to=1024"
+                            alt="Claro Advanced Brightening Serum"
+                            class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h1>Claro</h1>
+                        <p class="product-subtitle">Advanced Brightening Serum</p>
+                        <div class="product-price">$79.00</div>
+                        
+                        <div class="free-sample-banner">
+                            <h3>Try Claro Absolutely FREE</h3>
+                            <p>14-day sample with express worldwide delivery - no purchase required</p>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+            <button onclick="addToCart('claro', 'Claro - Advanced Brightening Serum', 79.00, 'https://framerusercontent.com/images/3LsPLOroRlhjNPhPVho888gc.jpg?scale-down-to=1024')" class="add-to-cart-btn">Add to Cart - $79.00</button>
+            <a href="#" class="cta-button">Get Free Sample Now</a>
+        </div>
+                        
+                        <p style="margin-top: 16px; font-size: 14px; color: #666; font-family: 'PT Mono', monospace;">
+                            FREE worldwide shipping • No commitments • Cancel anytime
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-details">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000;">Complete Product Information</h2>
+
+                <!-- What is Claro For? -->
+                <div style="margin-bottom: 80px;">
+                    <h2 style="font-size: 32px; margin-bottom: 40px; color: #000; text-align: center; font-family: 'PT Mono', monospace; text-transform: uppercase;">What is Claro For?</h2>
+                    <div style="background: #f8f9fa; padding: 50px 40px; border-radius: 20px; border: 3px solid #28a745; text-align: center;">
+                        <h3 style="font-size: 24px; margin-bottom: 30px; color: #000;">Advanced Skin Brightening & Dark Spot Correction</h3>
+                        <p style="font-size: 18px; line-height: 1.6; color: #333; margin-bottom: 30px;">
+                            Claro is specifically formulated to address hyperpigmentation, dark spots, uneven skin tone, and dullness.
+                            This powerful serum combines cutting-edge vitamin C technology with volcanic minerals to deliver
+                            professional-grade brightening results in the comfort of your home.
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;">
+                            <div style="background: white; padding: 25px; border-radius: 12px; border: 2px solid #000;">
+                                <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">Primary Benefits</h4>
+                                <ul style="list-style: none; padding: 0; text-align: left;">
+                                    <li style="margin-bottom: 10px;">• Reduces dark spots by 67% in 14 days</li>
+                                    <li style="margin-bottom: 10px;">• Evens skin tone and texture</li>
+                                    <li style="margin-bottom: 10px;">• Brightens overall complexion</li>
+                                    <li style="margin-bottom: 10px;">• Provides deep hydration</li>
+                                    <li>• Protects against future damage</li>
+                                </ul>
+                            </div>
+                            <div style="background: white; padding: 25px; border-radius: 12px; border: 2px solid #000;">
+                                <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">Treats These Issues</h4>
+                                <ul style="list-style: none; padding: 0; text-align: left;">
+                                    <li style="margin-bottom: 10px;">• Age spots and sun damage</li>
+                                    <li style="margin-bottom: 10px;">• Post-acne hyperpigmentation</li>
+                                    <li style="margin-bottom: 10px;">• Melasma and hormonal spots</li>
+                                    <li style="margin-bottom: 10px;">• Dull, tired-looking skin</li>
+                                    <li>• Uneven skin texture</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Who is Claro For? -->
+                <div style="margin-bottom: 80px;">
+                    <h2 style="font-size: 32px; margin-bottom: 40px; color: #000; text-align: center; font-family: 'PT Mono', monospace; text-transform: uppercase;">Who is Claro For?</h2>
+                    <div style="background: #000000; padding: 50px 40px; border-radius: 20px; color: white; text-align: center;">
+                        <h3 style="font-size: 24px; margin-bottom: 30px; color: white;">Perfect for All Skin Types & Ages</h3>
+                        <p style="font-size: 18px; line-height: 1.6; margin-bottom: 40px; opacity: 0.9;">
+                            Claro is dermatologist-tested and suitable for everyone seeking brighter, more even-toned skin.
+                            Our gentle yet effective formula adapts to your skin's unique needs.
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">Ideal Candidates</h4>
+                                <ul style="list-style: none; padding: 0; text-align: left; color: white;">
+                                    <li style="margin-bottom: 12px;">✓ Adults 18+ with dark spots or uneven tone</li>
+                                    <li style="margin-bottom: 12px;">✓ People with post-acne scarring</li>
+                                    <li style="margin-bottom: 12px;">✓ Those with sun damage or age spots</li>
+                                    <li style="margin-bottom: 12px;">✓ Anyone wanting brighter, more radiant skin</li>
+                                    <li style="margin-bottom: 12px;">✓ Pregnant/nursing women (retinoid-free)</li>
+                                    <li>✓ Sensitive skin individuals</li>
+                                </ul>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">All Skin Types</h4>
+                                <ul style="list-style: none; padding: 0; text-align: left; color: white;">
+                                    <li style="margin-bottom: 12px;">✓ Oily skin: Non-comedogenic formula</li>
+                                    <li style="margin-bottom: 12px;">✓ Dry skin: Added hydrating ingredients</li>
+                                    <li style="margin-bottom: 12px;">✓ Combination: Balances different zones</li>
+                                    <li style="margin-bottom: 12px;">✓ Sensitive: Gentle, irritation-free</li>
+                                    <li style="margin-bottom: 12px;">✓ Mature: Anti-aging peptides included</li>
+                                    <li>✓ Normal: Maintains healthy appearance</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why Do You Need Claro? -->
+                <div style="margin-bottom: 80px;">
+                    <h2 style="font-size: 32px; margin-bottom: 40px; color: #000; text-align: center; font-family: 'PT Mono', monospace; text-transform: uppercase;">Why Do You Need Claro?</h2>
+                    <div style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); padding: 50px 40px; border-radius: 20px; border: 2px solid #000;">
+                        <div style="text-align: center; margin-bottom: 40px;">
+                            <h3 style="font-size: 24px; margin-bottom: 20px; color: #000;">The Science Behind Skin Discoloration</h3>
+                            <p style="font-size: 18px; line-height: 1.6; color: #333;">
+                                Dark spots and uneven skin tone occur when melanin production becomes irregular due to sun exposure,
+                                hormones, inflammation, or aging. Standard skincare products often fail to penetrate deeply enough
+                                to address these issues at their source.
+                            </p>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                            <div style="background: white; padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #000; margin-bottom: 20px; font-size: 20px;">Problems Claro Solves</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">→</span>
+                                        <strong>Stubborn Dark Spots:</strong> Penetrates deep to break down excess melanin
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">→</span>
+                                        <strong>Dull Complexion:</strong> Removes dead skin cells revealing fresh, bright skin
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">→</span>
+                                        <strong>Uneven Texture:</strong> Volcanic ash provides gentle micro-exfoliation
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">→</span>
+                                        <strong>Future Damage:</strong> Antioxidants prevent new spots from forming
+                                    </li>
+                                </ul>
+                            </div>
+                            <div style="background: white; padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #000; margin-bottom: 20px; font-size: 20px;">Why Choose Claro?</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">★</span>
+                                        <strong>Faster Results:</strong> 67% improvement in just 14 days vs 30-90 days for others
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">★</span>
+                                        <strong>Gentle Formula:</strong> No irritation or redness like harsh treatments
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">★</span>
+                                        <strong>Multi-Action:</strong> Brightens, hydrates, and protects simultaneously
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">★</span>
+                                        <strong>Professional Grade:</strong> Spa-quality results at home
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What is Claro Made Of? -->
+                <div style="margin-bottom: 80px;">
+                    <h2 style="font-size: 32px; margin-bottom: 40px; color: #000; text-align: center; font-family: 'PT Mono', monospace; text-transform: uppercase;">What is Claro Made Of?</h2>
+                    <div style="background: #000000; padding: 50px 40px; border-radius: 20px; color: white;">
+                        <div style="text-align: center; margin-bottom: 40px;">
+                            <h3 style="font-size: 24px; margin-bottom: 20px; color: white;">Premium Ingredients & Their Functions</h3>
+                            <p style="font-size: 18px; line-height: 1.6; opacity: 0.9;">
+                                Every ingredient in Claro is carefully selected for maximum efficacy and skin compatibility.
+                                Our research team spent 18 months perfecting this breakthrough formulation.
+                            </p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">Active Ingredients</h4>
+                                <div style="text-align: left;">
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: #28a745;">L-Ascorbic Acid (Vitamin C) - 15%</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            The gold standard for brightening. Inhibits melanin production, stimulates collagen synthesis,
+                                            and provides powerful antioxidant protection against environmental damage.
+                                        </p>
+                                    </div>
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: #28a745;">Volcanic Ash Micro-Particles</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Rare earth minerals from active volcanoes provide gentle exfoliation while infusing skin
+                                            with 60+ trace minerals for cellular renewal and detoxification.
+                                        </p>
+                                    </div>
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: #28a745;">Hyaluronic Acid Complex</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Multiple molecular weights provide multi-level hydration. Holds 1000x its weight in water
+                                            for instant plumping and long-lasting moisture.
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <strong style="color: #28a745;">Niacinamide (Vitamin B3) - 5%</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Regulates oil production, minimizes pore appearance, and enhances skin barrier function
+                                            for smoother, more refined texture.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">Supporting Complex</h4>
+                                <div style="text-align: left;">
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: white;">Peptide Blend (Tripeptide-1, Hexapeptide-8)</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Stimulates collagen production and reduces micro-contractions that lead to fine lines,
+                                            providing anti-aging benefits alongside brightening.
+                                        </p>
+                                    </div>
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: white;">Alpha Arbutin</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Natural skin brightener derived from bearberry extract. Works synergistically with
+                                            vitamin C to inhibit tyrosinase enzyme responsible for dark spot formation.
+                                        </p>
+                                    </div>
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: white;">Botanical Extract Matrix</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Green tea, licorice root, and kojic acid provide additional brightening power while
+                                            soothing inflammation and preventing irritation.
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <strong style="color: white;">Stabilizing System</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Advanced encapsulation technology ensures vitamin C remains potent and effective
+                                            throughout the product's shelf life.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(40, 167, 69, 0.2); padding: 25px; border-radius: 12px; border: 2px solid #28a745; text-align: center;">
+                            <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">What's NOT in Claro</h4>
+                            <p style="margin: 0; font-size: 16px; opacity: 0.9;">
+                                <strong>FREE FROM:</strong> Parabens • Sulfates • Phthalates • Artificial Fragrances • Hydroquinone •
+                                Retinoids • Harsh Acids • Animal-Derived Ingredients • Synthetic Dyes
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h3>Revolutionary Formula</h3>
+                        <p>
+                            Claro represents a breakthrough in skincare science, combining 15% stabilized vitamin C with rare volcanic ash micro-particles
+                            sourced from pristine volcanic regions. This unique dual-action formula provides both immediate brightening effects
+                            and long-term cellular renewal.
+                        </p>
+                        <p>
+                            The volcanic ash component offers gentle yet effective exfoliation, removing dead skin cells and promoting natural cell turnover.
+                            Meanwhile, the high-concentration vitamin C penetrates deep into skin layers to target hyperpigmentation at its source.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Key Benefits</h3>
+                        <p>
+                            Experience visible transformation within just 7-14 days of consistent use. Claro's advanced formulation 
+                            addresses multiple skin concerns simultaneously:
+                        </p>
+                        <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Reduces dark spots and hyperpigmentation by 67%
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Increases skin hydration levels by 84%
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Improves overall skin brightness and radiance
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Smooths skin texture and minimizes pore appearance
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Premium Ingredients</h3>
+                        <p>
+                            Every ingredient in Claro is carefully selected for maximum efficacy and skin compatibility. 
+                            Our formulation team spent over 18 months perfecting this blend:
+                        </p>
+                        <ul class="ingredients-list">
+                            <li>Vitamin C (L-Ascorbic Acid) 15% - Antioxidant protection and brightening</li>
+                            <li>Volcanic Ash Micro-Particles - Gentle exfoliation and mineral infusion</li>
+                            <li>Hyaluronic Acid Complex - Deep hydration and plumping</li>
+                            <li>Niacinamide 5% - Pore refinement and oil regulation</li>
+                            <li>Peptide Blend - Collagen synthesis and anti-aging</li>
+                            <li>Botanical Extracts - Soothing and calming properties</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Suitable For All Skin Types</h3>
+                        <p>
+                            Claro's gentle yet effective formula has been dermatologist-tested and proven safe for all skin types, 
+                            including sensitive skin. Our pH-balanced formula (5.5-6.0) respects your skin's natural barrier function.
+                        </p>
+                        <p>
+                            Whether you have oily, dry, combination, or sensitive skin, Claro adapts to your skin's unique needs. 
+                            The lightweight, non-comedogenic formula absorbs quickly without leaving residue or causing irritation.
+                        </p>
+                        <p style="margin-top: 20px; padding: 16px; background: #28a745; color: white; border-radius: 8px; font-size: 14px;">
+                            <strong>Pregnancy Safe:</strong> Claro is formulated without retinoids, hydroquinone, or other ingredients 
+                            of concern during pregnancy and breastfeeding.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comprehensive Product Information -->
+        <section style="padding: 100px 0; background: white;">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000; font-family: 'PT Mono', monospace; text-transform: uppercase;">Complete Product Information</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px;">
+                    <!-- Product Properties -->
+                    <div style="background: #f8f9fa; padding: 40px; border-radius: 16px; border: 2px solid #000;">
+                        <h3 style="font-size: 24px; margin-bottom: 20px; color: #000; font-family: 'PT Mono', monospace; text-transform: uppercase;">Key Properties & Effects</h3>
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #28a745; margin-bottom: 12px; font-size: 18px;">Immediate Effects (1-7 days):</h4>
+                            <ul style="list-style: none; padding: 0; color: #333; line-height: 1.8;">
+                                <li style="margin-bottom: 8px;">• Increased skin hydration by 84%</li>
+                                <li style="margin-bottom: 8px;">• Visible brightening of complexion</li>
+                                <li style="margin-bottom: 8px;">• Smoother skin texture</li>
+                                <li style="margin-bottom: 8px;">• Reduction in dullness</li>
+                                <li>• Enhanced skin radiance</li>
+                            </ul>
+                        </div>
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #28a745; margin-bottom: 12px; font-size: 18px;">Long-term Effects (2-8 weeks):</h4>
+                            <ul style="list-style: none; padding: 0; color: #333; line-height: 1.8;">
+                                <li style="margin-bottom: 8px;">• 67% reduction in dark spots</li>
+                                <li style="margin-bottom: 8px;">• Even skin tone improvement</li>
+                                <li style="margin-bottom: 8px;">• Reduced hyperpigmentation</li>
+                                <li style="margin-bottom: 8px;">• Improved collagen synthesis</li>
+                                <li>• Prevention of new dark spots</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: #28a745; margin-bottom: 12px; font-size: 18px;">Skin Properties Enhanced:</h4>
+                            <ul style="list-style: none; padding: 0; color: #333; line-height: 1.8;">
+                                <li style="margin-bottom: 8px;">• Melanin regulation</li>
+                                <li style="margin-bottom: 8px;">• Antioxidant protection</li>
+                                <li style="margin-bottom: 8px;">• Cellular renewal rate</li>
+                                <li style="margin-bottom: 8px;">• Barrier function</li>
+                                <li>• UV damage resistance</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Usage Instructions & Contraindications -->
+                    <div style="background: #000; padding: 40px; border-radius: 16px; color: white;">
+                        <h3 style="font-size: 24px; margin-bottom: 20px; color: white; font-family: 'PT Mono', monospace; text-transform: uppercase;">Usage & Safety Information</h3>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">⚠️ Important Contraindications:</h4>
+                            <div style="background: rgba(220, 53, 69, 0.2); padding: 20px; border-radius: 12px; border: 2px solid #dc3545; margin-bottom: 20px;">
+                                <p style="color: white; font-weight: 600; margin-bottom: 15px;">DO NOT USE if you have:</p>
+                                <ul style="list-style: none; padding: 0; color: white; line-height: 1.6;">
+                                    <li style="margin-bottom: 8px;">• Known allergies to vitamin C or citrus derivatives</li>
+                                    <li style="margin-bottom: 8px;">• Active skin infections or open wounds</li>
+                                    <li style="margin-bottom: 8px;">• Recent chemical peels (within 2 weeks)</li>
+                                    <li style="margin-bottom: 8px;">• Concurrent use of retinoids or AHA/BHA acids</li>
+                                    <li>• Severe rosacea or extremely sensitive skin</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">✅ Suitable For:</h4>
+                            <ul style="list-style: none; padding: 0; color: white; line-height: 1.6;">
+                                <li style="margin-bottom: 8px;">• All skin types (oily, dry, combination, normal)</li>
+                                <li style="margin-bottom: 8px;">• Sensitive skin (patch test recommended)</li>
+                                <li style="margin-bottom: 8px;">• Pregnant and nursing mothers</li>
+                                <li style="margin-bottom: 8px;">• Ages 18+ seeking brightening effects</li>
+                                <li>• Daily use in morning and evening routines</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: rgba(40, 167, 69, 0.2); padding: 20px; border-radius: 12px; border: 2px solid #28a745;">
+                            <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">Pro Usage Tips:</h4>
+                            <ul style="list-style: none; padding: 0; color: white; line-height: 1.6;">
+                                <li style="margin-bottom: 8px;">• Always apply SPF 30+ when using during day</li>
+                                <li style="margin-bottom: 8px;">• Start with once daily, increase to twice if tolerated</li>
+                                <li style="margin-bottom: 8px;">• Apply to clean, dry skin before moisturizer</li>
+                                <li style="margin-bottom: 8px;">• Store in cool, dark place to maintain potency</li>
+                                <li>• Discontinue if irritation persists beyond 48 hours</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Ingredient Analysis -->
+                    <div style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); padding: 40px; border-radius: 16px; border: 2px solid #28a745;">
+                        <h3 style="font-size: 24px; margin-bottom: 20px; color: #000; font-family: 'PT Mono', monospace; text-transform: uppercase;">Advanced Ingredient Analysis</h3>
+
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #000; margin-bottom: 12px; font-size: 18px; border-bottom: 2px solid #28a745; padding-bottom: 8px;">L-Ascorbic Acid (Vitamin C) - 15%</h4>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Function:</strong> Primary brightening agent and antioxidant powerhouse
+                            </p>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Mechanism:</strong> Inhibits tyrosinase enzyme, reducing melanin production while stimulating collagen synthesis
+                            </p>
+                            <p style="color: #333; line-height: 1.6;">
+                                <strong>Concentration:</strong> 15% - optimal therapeutic level for maximum efficacy without irritation
+                            </p>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #000; margin-bottom: 12px; font-size: 18px; border-bottom: 2px solid #28a745; padding-bottom: 8px;">Volcanic Ash Micro-Particles</h4>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Source:</strong> Sustainably harvested from active volcanic regions
+                            </p>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Function:</strong> Gentle physical exfoliation and mineral delivery system
+                            </p>
+                            <p style="color: #333; line-height: 1.6;">
+                                <strong>Benefits:</strong> Contains 60+ trace minerals, enhances penetration of active ingredients
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 style="color: #000; margin-bottom: 12px; font-size: 18px; border-bottom: 2px solid #28a745; padding-bottom: 8px;">Synergistic Complex</h4>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Hyaluronic Acid:</strong> Multi-molecular weight for deep and surface hydration
+                            </p>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Niacinamide 5%:</strong> Enhances skin barrier, reduces inflammation, minimizes pores
+                            </p>
+                            <p style="color: #333; line-height: 1.6;">
+                                <strong>Alpha Arbutin:</strong> Natural brightening agent that works synergistically with vitamin C
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Expected Results Timeline -->
+                    <div style="background: #000; padding: 40px; border-radius: 16px; color: white;">
+                        <h3 style="font-size: 24px; margin-bottom: 20px; color: white; font-family: 'PT Mono', monospace; text-transform: uppercase;">Expected Results Timeline</h3>
+
+                        <div style="position: relative;">
+                            <!-- Timeline line -->
+                            <div style="position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: #28a745;"></div>
+
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 30px; position: relative;">
+                                <div style="background: #28a745; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 20px; z-index: 1;">1</div>
+                                <div>
+                                    <h4 style="color: #28a745; margin-bottom: 8px;">Week 1: Immediate Hydration</h4>
+                                    <p style="color: white; line-height: 1.6;">Skin feels softer, more hydrated. Subtle brightening begins. Natural glow becomes apparent after 3-4 applications.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 30px; position: relative;">
+                                <div style="background: #28a745; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 20px; z-index: 1;">2</div>
+                                <div>
+                                    <h4 style="color: #28a745; margin-bottom: 8px;">Week 2: Visible Transformation</h4>
+                                    <p style="color: white; line-height: 1.6;">Dark spots begin lightening noticeably. Skin texture improves. Enhanced radiance that others will comment on.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 30px; position: relative;">
+                                <div style="background: #28a745; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 20px; z-index: 1;">4</div>
+                                <div>
+                                    <h4 style="color: #28a745; margin-bottom: 8px;">Week 4: Dramatic Results</h4>
+                                    <p style="color: white; line-height: 1.6;">67% reduction in dark spots achieved. Even skin tone. Confidence to go makeup-free. Professional-level results.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; align-items: flex-start; position: relative;">
+                                <div style="background: #28a745; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 20px; z-index: 1;">8+</div>
+                                <div>
+                                    <h4 style="color: #28a745; margin-bottom: 8px;">Week 8+: Maintenance Excellence</h4>
+                                    <p style="color: white; line-height: 1.6;">Optimal skin clarity maintained. New dark spots prevented. Your best skin ever with continued use.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Complete Story of Claro -->
+        <section style="padding: 100px 0; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000; font-family: 'PT Mono', monospace; text-transform: uppercase;">The Complete Story of Claro</h2>
+
+                <!-- Why We're Offering Claro for FREE -->
+                <div style="margin-bottom: 80px; background: white; padding: 60px; border-radius: 20px; border: 3px solid #000; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <h3 style="font-size: 28px; margin-bottom: 30px; color: #000; text-align: center;">Why We're Offering Claro Absolutely FREE</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+                        <div>
+                            <p style="font-size: 18px; line-height: 1.7; color: #333; margin-bottom: 25px;">
+                                <strong style="color: #28a745;">We believe skincare should be accessible, not a luxury.</strong> Too many people spend hundreds of dollars on products that don't work for their skin. We've eliminated the guesswork by letting you experience Claro's transformative effects before making any financial commitment.
+                            </p>
+                            <p style="font-size: 18px; line-height: 1.7; color: #333; margin-bottom: 25px;">
+                                Our free sample program costs us $2.3 million annually, but we've seen how life-changing proper skincare can be. When Sarah from Portland tried Claro, she said it was the first time in 15 years she felt confident without makeup. When Marcus from London saw his acne scars fade, he started dating again.
+                            </p>
+                            <p style="font-size: 18px; line-height: 1.7; color: #333;">
+                                <strong>These stories drive us.</strong> Every free sample is an investment in someone's confidence, self-esteem, and happiness. We're not just selling skincare – we're providing hope, transformation, and the courage to face the world with clear, radiant skin.
+                            </p>
+                        </div>
+                        <div style="background: #28a745; padding: 40px; border-radius: 16px; color: white; text-align: center;">
+                            <h4 style="font-size: 24px; margin-bottom: 20px; color: white;">What Your FREE Sample Includes</h4>
+                            <ul style="list-style: none; padding: 0; text-align: left;">
+                                <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: white; font-size: 18px;">✓</span>
+                                    <strong>14-day supply of Claro</strong> (enough to see real results)
+                                </li>
+                                <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: white; font-size: 18px;">✓</span>
+                                    <strong>Personalized skincare guide</strong> with expert tips
+                                </li>
+                                <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: white; font-size: 18px;">✓</span>
+                                    <strong>24/7 skincare support</strong> via chat or email
+                                </li>
+                                <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: white; font-size: 18px;">✓</span>
+                                    <strong>Express shipping</strong> to 180+ countries
+                                </li>
+                                <li style="padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: white; font-size: 18px;">✓</span>
+                                    <strong>Money-back guarantee</strong> on future purchases
+                                </li>
+                            </ul>
+                            <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.2); border-radius: 12px;">
+                                <p style="margin: 0; font-size: 16px; font-weight: 600;">Total Value: $127</p>
+                                <p style="margin: 5px 0 0 0; font-size: 24px; font-weight: 700;">Your Cost: $0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Who Is Claro Really For? Deep Dive -->
+                <div style="margin-bottom: 80px;">
+                    <h3 style="font-size: 28px; margin-bottom: 40px; color: #000; text-align: center;">Who Is Claro Really For? Real Stories, Real Results</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                        <div style="background: #000; padding: 40px; border-radius: 16px; color: white;">
+                            <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">"I Got My Confidence Back"</h4>
+                            <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px; font-style: italic;">"At 34, my melasma from pregnancy made me avoid mirrors. After 2 weeks with Claro, the dark patches on my cheeks were 70% lighter. Now I take selfies again."</p>
+                            <p style="font-size: 14px; color: #28a745; font-weight: 600;">- Maria, Working Mom from Phoenix</p>
+                        </div>
+                        <div style="background: #000; padding: 40px; border-radius: 16px; color: white;">
+                            <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">"Finally, Something That Works"</h4>
+                            <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px; font-style: italic;">"I spent $800 on department store serums that did nothing. Claro cleared my age spots in 3 weeks. It's the only product that delivered on its promises."</p>
+                            <p style="font-size: 14px; color: #28a745; font-weight: 600;">- Jennifer, Executive from Boston</p>
+                        </div>
+                        <div style="background: #000; padding: 40px; border-radius: 16px; color: white;">
+                            <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">"My Skin Glows Now"</h4>
+                            <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px; font-style: italic;">"People ask if I've had treatments done. Nope - just Claro every morning and night. My dull, tired skin is now bright and even. Strangers compliment my glow."</p>
+                            <p style="font-size: 14px; color: #28a745; font-weight: 600;">- David, Entrepreneur from Miami</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Science Behind Why Claro Works -->
+                <div style="margin-bottom: 80px; background: #000; padding: 60px; border-radius: 20px; color: white;">
+                    <h3 style="font-size: 28px; margin-bottom: 40px; color: white; text-align: center;">The Science Behind Why Claro Works When Others Fail</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+                        <div>
+                            <h4 style="color: #28a745; margin-bottom: 25px; font-size: 22px;">The Problem with Other Vitamin C Serums</h4>
+                            <p style="font-size: 18px; line-height: 1.7; margin-bottom: 25px; opacity: 0.9;">
+                                Most vitamin C products fail because the active ingredient is unstable and breaks down before reaching your skin cells. By the time you apply them, you're essentially using expensive water with minimal benefits.
+                            </p>
+                            <p style="font-size: 18px; line-height: 1.7; margin-bottom: 25px; opacity: 0.9;">
+                                Traditional serums also lack the penetration enhancers needed to deliver vitamin C deep into the epidermis where melanin production occurs. They sit on the surface, providing temporary hydration but no real transformation.
+                            </p>
+                            <h4 style="color: #28a745; margin-bottom: 25px; font-size: 22px;">How Claro is Different</h4>
+                            <p style="font-size: 18px; line-height: 1.7; opacity: 0.9;">
+                                Our proprietary encapsulation technology keeps vitamin C stable for 2+ years. The volcanic minerals act as natural carriers, shuttling active ingredients directly to melanocytes (pigment-producing cells) for targeted action.
+                            </p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 40px; border-radius: 16px; border: 2px solid #28a745;">
+                            <h4 style="color: #28a745; margin-bottom: 25px; font-size: 20px; text-align: center;">Clinical Comparison</h4>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span>Standard Vitamin C Serums:</span>
+                                    <span style="color: #dc3545;">23% improvement</span>
+                                </div>
+                                <div style="height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px;">
+                                    <div style="height: 100%; width: 23%; background: #dc3545; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span>Premium Department Store Brands:</span>
+                                    <span style="color: #ffc107;">41% improvement</span>
+                                </div>
+                                <div style="height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px;">
+                                    <div style="height: 100%; width: 41%; background: #ffc107; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span><strong>Claro Advanced Formula:</strong></span>
+                                    <span style="color: #28a745; font-weight: bold;">67% improvement</span>
+                                </div>
+                                <div style="height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px;">
+                                    <div style="height: 100%; width: 67%; background: #28a745; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <p style="margin-top: 20px; font-size: 14px; opacity: 0.8; text-align: center;">*Based on 12-week clinical studies measuring dark spot reduction</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Your Journey with Claro - Week by Week -->
+                <div style="margin-bottom: 80px;">
+                    <h3 style="font-size: 28px; margin-bottom: 40px; color: #000; text-align: center;">Your Transformation Journey: What to Expect Week by Week</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+                        <div style="background: white; padding: 30px; border-radius: 16px; border: 2px solid #28a745; text-align: center;">
+                            <div style="background: #28a745; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; margin: 0 auto 20px; font-family: 'PT Mono', monospace;">1</div>
+                            <h4 style="color: #000; margin-bottom: 15px; font-size: 18px;">Week 1: Foundation</h4>
+                            <p style="font-size: 16px; line-height: 1.6; color: #333;">Skin feels immediately softer and more hydrated. Subtle brightening begins. Some people notice a 'glow' after just 3 days of use.</p>
+                        </div>
+                        <div style="background: white; padding: 30px; border-radius: 16px; border: 2px solid #28a745; text-align: center;">
+                            <div style="background: #28a745; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; margin: 0 auto 20px; font-family: 'PT Mono', monospace;">2</div>
+                            <h4 style="color: #000; margin-bottom: 15px; font-size: 18px;">Week 2: Breakthrough</h4>
+                            <p style="font-size: 16px; line-height: 1.6; color: #333;">Dark spots start lightening noticeably. Skin texture improves. Friends and family begin commenting on your 'radiant' appearance.</p>
+                        </div>
+                        <div style="background: white; padding: 30px; border-radius: 16px; border: 2px solid #28a745; text-align: center;">
+                            <div style="background: #28a745; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; margin: 0 auto 20px; font-family: 'PT Mono', monospace;">4</div>
+                            <h4 style="color: #000; margin-bottom: 15px; font-size: 18px;">Week 4: Transformation</h4>
+                            <p style="font-size: 16px; line-height: 1.6; color: #333;">Dramatic improvement in dark spots and overall evenness. Skin looks years younger. You feel confident going makeup-free.</p>
+                        </div>
+                        <div style="background: white; padding: 30px; border-radius: 16px; border: 2px solid #28a745; text-align: center;">
+                            <div style="background: #28a745; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; margin: 0 auto 20px; font-family: 'PT Mono', monospace;">8+</div>
+                            <h4 style="color: #000; margin-bottom: 15px; font-size: 18px;">Week 8+: Maintenance</h4>
+                            <p style="font-size: 16px; line-height: 1.6; color: #333;">Skin reaches optimal clarity and brightness. New dark spots are prevented. You maintain your best skin ever with continued use.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why Now is the Perfect Time to Try Claro -->
+                <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); padding: 60px; border-radius: 20px; text-align: center; color: white;">
+                    <h3 style="font-size: 28px; margin-bottom: 30px; color: white;">Why Now is the Perfect Time to Start Your Claro Journey</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                        <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px;">
+                            <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">Peak Effectiveness Season</h4>
+                            <p style="font-size: 16px; line-height: 1.6; opacity: 0.95;">Your skin is most receptive to vitamin C treatments during cooler months when UV exposure is lower, maximizing results.</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px;">
+                            <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">Instant Global Shipping</h4>
+                            <p style="font-size: 16px; line-height: 1.6; opacity: 0.95;">We're currently shipping to 180+ countries with 24-48 hour express delivery - no waiting, no delays.</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px;">
+                            <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">Limited Sample Availability</h4>
+                            <p style="font-size: 16px; line-height: 1.6; opacity: 0.95;">We can only offer 500 free samples monthly due to production costs. Secure yours before we reach capacity.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="cta-button" style="background: white; color: #28a745; font-size: 18px; padding: 20px 40px; margin: 20px; display: inline-block; text-decoration: none; border-radius: 12px; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                        CLAIM YOUR FREE CLARO SAMPLE NOW
+                    </a>
+                    <p style="margin-top: 20px; font-size: 16px; opacity: 0.9;">✓ No Purchase Required ��� No Hidden Fees ✓ No Commitments ✓ 24-48h Worldwide Delivery</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="clinical-results">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: white;">Clinical Results</h2>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="result-number">67%</div>
+                        <div class="result-text">Reduction in dark spots and hyperpigmentation after 14 days</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">84%</div>
+                        <div class="result-text">Increase in skin hydration levels measured after 7 days</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">92%</div>
+                        <div class="result-text">Of users reported visibly brighter, more radiant skin</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">100%</div>
+                        <div class="result-text">Dermatologist-tested and approved for all skin types</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-to-use">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000;">How to Use Claro</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Cleanse</h3>
+                        <p>Start with clean, dry skin. Use your regular cleanser and pat dry with a clean towel.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Apply</h3>
+                        <p>Apply 2-3 drops of Claro to face and neck. Gently massage in upward circular motions.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Wait</h3>
+                        <p>Allow 2-3 minutes for complete absorption before applying moisturizer or sunscreen.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Protect</h3>
+                        <p>Always follow with SPF 30+ during the day. Use morning and evening for best results.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 60px; padding: 40px; background: #000000; border-radius: 16px; color: white;">
+                    <h3 style="font-size: 24px; margin-bottom: 20px;">Ready to Experience Claro?</h3>
+                    <p style="font-size: 18px; margin-bottom: 30px;">
+                        Try Claro risk-free for 14 days with our complimentary sample program. 
+                        See the results for yourself before making any commitment.
+                    </p>
+                    <a href="#" class="cta-button" style="background: #28a745; color: white;">
+                        Order Free 14-Day Sample
+                    </a>
+                    <p style="margin-top: 16px; font-size: 14px; color: #ccc; font-family: 'PT Mono', monospace;">
+                        Express worldwide delivery • No purchase required • No commitments
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offer Box -->
+        <section style="padding: 80px 0; background: #f8f9fa;">
+            <div class="container">
+                <div style="background: #000; padding: 60px; border-radius: 20px; position: relative; overflow: hidden;">
+                    <!-- CSS-drawn Skincare logo and box -->
+                    <div style="position: absolute; top: 30px; left: 30px; width: 120px; height: 80px; background: #28a745; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid white;">
+                        <div style="color: white; font-family: 'PT Mono', monospace; font-weight: 700; font-size: 14px; text-align: center; line-height: 1.2;">
+                            BASALT<br>SKINCARE
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; color: white; margin-top: 40px;">
+                        <h2 style="font-size: 36px; font-weight: 700; margin-bottom: 30px; font-family: 'PT Mono', monospace; text-transform: uppercase; color: white;">COMPLETE SKINCARE COLLECTION</h2>
+                        <p style="font-size: 20px; line-height: 1.6; margin-bottom: 40px; opacity: 0.95; color: white;">Get all 3 revolutionary products + 10% discount on our entire skincare line after launch</p>
+
+                        <!-- Product showcase -->
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin: 40px 0; max-width: 800px; margin-left: auto; margin-right: auto;">
+                            <div style="background: white; padding: 25px; border-radius: 12px; text-align: center;">
+                                <div style="width: 80px; height: 80px; background: #28a745; border-radius: 8px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                                    <span style="color: white; font-weight: bold; font-size: 24px;">C</span>
+                                </div>
+                                <h4 style="color: #000; margin-bottom: 8px; font-family: 'PT Mono', monospace;">CLARO</h4>
+                                <p style="color: #666; font-size: 14px;">Brightening Serum</p>
+                                <p style="color: #28a745; font-weight: bold; margin-top: 8px;">$79.00</p>
+                            </div>
+                            <div style="background: white; padding: 25px; border-radius: 12px; text-align: center;">
+                                <div style="width: 80px; height: 80px; background: #000; border-radius: 8px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                                    <span style="color: white; font-weight: bold; font-size: 24px;">B</span>
+                                </div>
+                                <h4 style="color: #000; margin-bottom: 8px; font-family: 'PT Mono', monospace;">BASALTIC</h4>
+                                <p style="color: #666; font-size: 14px;">Volcanic Mask</p>
+                                <p style="color: #28a745; font-weight: bold; margin-top: 8px;">$39.00</p>
+                            </div>
+                            <div style="background: white; padding: 25px; border-radius: 12px; text-align: center;">
+                                <div style="width: 80px; height: 80px; background: #28a745; border-radius: 8px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                                    <span style="color: white; font-weight: bold; font-size: 24px;">M</span>
+                                </div>
+                                <h4 style="color: #000; margin-bottom: 8px; font-family: 'PT Mono', monospace;">MINERALUXE</h4>
+                                <p style="color: #666; font-size: 14px;">Hydration Complex</p>
+                                <p style="color: #28a745; font-weight: bold; margin-top: 8px;">$29.00</p>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(40, 167, 69, 0.2); padding: 30px; border-radius: 16px; border: 2px solid #28a745; margin: 40px 0;">
+                            <h3 style="color: #28a745; margin-bottom: 20px; font-size: 24px; font-family: 'PT Mono', monospace;">SPECIAL LAUNCH OFFER</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; text-align: left;">
+                                <div>
+                                    <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">✨ What You Get:</h4>
+                                    <ul style="color: white; list-style: none; padding: 0;">
+                                        <li style="margin-bottom: 8px;">• Complete 3-product collection</li>
+                                        <li style="margin-bottom: 8px;">• Professional skincare routine guide</li>
+                                        <li style="margin-bottom: 8px;">• Free worldwide express delivery</li>
+                                        <li style="margin-bottom: 8px;">• 30-day money-back guarantee</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">Your Savings:</h4>
+                                    <ul style="color: white; list-style: none; padding: 0;">
+                                        <li style="margin-bottom: 8px;">• Individual price: $147.00</li>
+                                        <li style="margin-bottom: 8px;">• Bundle price: $129.00</li>
+                                        <li style="margin-bottom: 8px;">• + 10% launch discount: $116.10</li>
+                                        <li style="color: #28a745; font-weight: bold; font-size: 18px;">You save: $30.90</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="addAllToCart()" style="background: #28a745; color: white; border: none; padding: 20px 40px; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; margin-right: 20px; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                            ADD ALL 3 PRODUCTS TO CART - $129.00
+                        </button>
+                        <a href="#" style="background: white; color: #000; border: 2px solid white; padding: 20px 40px; border-radius: 12px; font-size: 18px; font-weight: 600; text-decoration: none; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                            GET FREE SAMPLES FIRST
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart System -->
+    <div class="cart-icon" onclick="toggleCart()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7ZM9 8V17H11V8H9ZM13 8V17H15V8H13Z"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <div class="cart-dropdown" id="cartDropdown">
+        <div class="cart-header">
+            <h3 style="margin: 0; font-family: 'PT Mono', monospace; text-transform: uppercase;">Shopping Cart</h3>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p style="text-align: center; color: #666; padding: 20px;">Your cart is empty</p>
+        </div>
+        <div class="cart-total">
+            <div style="font-size: 18px; font-weight: 600; margin-bottom: 10px; font-family: 'PT Mono', monospace;">Total: $<span id="cartTotal">0.00</span></div>
+            <button class="cart-checkout" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // Load cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('basketCart')) || [];
+
+        // Update cart display on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+        });
+
+        function saveCart() {
+            localStorage.setItem('basketCart', JSON.stringify(cart));
+        }
+
+        function addToCart(id, name, price, image) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, image, quantity: 1 });
+            }
+            updateCartDisplay();
+            saveCart();
+            showCartNotification();
+        }
+
+        function addAllToCart() {
+            const products = [
+                { id: 'claro', name: 'Claro - Advanced Brightening Serum', price: 79.00, image: 'https://framerusercontent.com/images/3LsPLOroRlhjNPhPVho888gc.jpg?scale-down-to=1024' },
+                { id: 'basaltic', name: 'Basaltic - Deep Purification Mask', price: 39.00, image: 'https://framerusercontent.com/images/tNAp07LRPUtEkhymSWBIRkBXHjs.jpg?scale-down-to=1024' },
+                { id: 'mineraluxe', name: 'Mineraluxe - 24-Hour Hydration Complex', price: 29.00, image: 'https://framerusercontent.com/images/EKPhFpbKX5pKMDeDeyw2xxi4r4.jpg?scale-down-to=1024' }
+            ];
+
+            products.forEach(product => {
+                addToCart(product.id, product.name, product.price, product.image);
+            });
+
+            // Apply bundle discount
+            updateCartDisplay();
+            showCartNotification('All 3 products added! Bundle discount applied!');
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartDisplay();
+            saveCart();
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Your cart is empty</p>';
+                cartTotal.textContent = '0.00';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)} x ${item.quantity}</div>
+                        </div>
+                        <button class="cart-remove" onclick="removeFromCart('${item.id}')">Remove</button>
+                    </div>
+                `).join('');
+
+                let total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+                // Apply bundle discount if all 3 products are in cart
+                if (cart.length === 3 && cart.every(item => ['claro', 'basaltic', 'mineraluxe'].includes(item.id))) {
+                    total = 129.00; // Bundle price
+                }
+
+                cartTotal.textContent = total.toFixed(2);
+            }
+        }
+
+        function toggleCart() {
+            const cartDropdown = document.getElementById('cartDropdown');
+            cartDropdown.style.display = cartDropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert('Proceeding to checkout...');
+            // Here you would integrate with a payment processor
+        }
+
+        function showCartNotification(message = 'Product added to cart!') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                z-index: 1001;
+                font-family: 'PT Mono', monospace;
+                font-weight: 600;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Close cart when clicking outside
+        document.addEventListener('click', function(event) {
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartDropdown = document.getElementById('cartDropdown');
+
+            if (!cartIcon.contains(event.target) && !cartDropdown.contains(event.target)) {
+                cartDropdown.style.display = 'none';
+            }
+        });
+    </script>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Basalt Skincare - All Rights Reserved</p>
+        </div>
+    </footer>
+</body>
+</html>

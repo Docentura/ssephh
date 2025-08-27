@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mineraluxe - 24-Hour Hydration Complex | Basalt Skincare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=PT+Mono:wght@400&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Cart System Styles */
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #000;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .cart-icon:hover {
+            background: #28a745;
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .cart-dropdown {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            background: white;
+            border: 3px solid #000;
+            border-radius: 12px;
+            width: 400px;
+            max-height: 500px;
+            overflow-y: auto;
+            z-index: 999;
+            display: none;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 2px solid #000;
+            background: #f8f9fa;
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .cart-item-price {
+            color: #28a745;
+            font-weight: 600;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .cart-remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cart-total {
+            padding: 20px;
+            border-top: 2px solid #000;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .cart-checkout {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .add-to-cart-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'PT Mono', monospace;
+            margin-right: 16px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #000;
+            transform: translateY(-2px);
+        }
+
+        body {
+            font-family: 'Geist', sans-serif;
+            background: black;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: #000000;
+            color: white;
+            padding: 20px 0;
+            border-bottom: 3px solid #28a745;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #28a745;
+        }
+
+        .product-hero {
+            padding: 100px 0;
+            background: #f8f9fa;
+            border-bottom: 2px solid #000000;
+        }
+
+        .product-hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #000000;
+        }
+
+        .product-info h1 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #000000;
+        }
+
+        .product-subtitle {
+            font-size: 24px;
+            color: #28a745;
+            margin-bottom: 24px;
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+        }
+
+        .product-price {
+            font-size: 36px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 32px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .free-sample-banner {
+            background: #28a745;
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .free-sample-banner h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .cta-button {
+            background: #000000;
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'PT Mono', monospace;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #28a745;
+            transform: translateY(-2px);
+        }
+
+        .product-details {
+            padding: 100px 0;
+            background: black;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 60px;
+        }
+
+        .detail-card {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+        }
+
+        .detail-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #000000;
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .detail-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ingredients-list li {
+            background: #28a745;
+            color: white;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-family: 'PT Mono', monospace;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .clinical-results {
+            background: #000000;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .result-item {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            border: 2px solid #28a745;
+        }
+
+        .result-number {
+            font-size: 48px;
+            font-weight: 600;
+            color: #28a745;
+            margin-bottom: 16px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .result-text {
+            font-size: 16px;
+            color: white;
+        }
+
+        .how-to-use {
+            padding: 80px 0;
+            background: #111;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .step {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #000000;
+            text-align: center;
+        }
+
+        .step-number {
+            background: #28a745;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 auto 20px;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .footer {
+            background: #000000;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-family: 'PT Mono', monospace;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .product-hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .product-info h1 {
+                font-size: 32px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Basalt</a>
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="claro-product.html" class="nav-link">Claro</a>
+                    <a href="basaltic-product.html" class="nav-link">Basaltic</a>
+                    <a href="mineraluxe-product.html" class="nav-link" style="color: #28a745;">Mineraluxe</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-hero">
+            <div class="container">
+                <div class="product-hero-content">
+                    <div>
+                        <img 
+                            src="https://framerusercontent.com/images/EKPhFpbKX5pKMDeDeyw2xxi4r4.jpg?scale-down-to=1024"
+                            alt="Mineraluxe 24-Hour Hydration Complex"
+                            class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h1>Mineraluxe</h1>
+                        <p class="product-subtitle">24-Hour Hydration Complex</p>
+                        <div class="product-price">$29.00</div>
+                        
+                        <div class="free-sample-banner">
+                            <h3>Try Mineraluxe Absolutely FREE</h3>
+                            <p>10-day sample kit with zero purchase obligation</p>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+            <button onclick="addToCart('mineraluxe', 'Mineraluxe - 24-Hour Hydration Complex', 29.00, 'https://framerusercontent.com/images/EKPhFpbKX5pKMDeDeyw2xxi4r4.jpg?scale-down-to=1024')" class="add-to-cart-btn">Add to Cart - $29.00</button>
+            <a href="#" class="cta-button">Get Free Sample Now</a>
+        </div>
+                        
+                        <p style="margin-top: 16px; font-size: 14px; color: #666; font-family: 'PT Mono', monospace;">
+                            No purchase required • Express worldwide delivery
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-details">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000;">Complete Product Information</h2>
+
+                <!-- What is Mineraluxe For? -->
+                <div style="margin-bottom: 80px;">
+                    <h2 style="font-size: 32px; margin-bottom: 40px; color: #000; text-align: center; font-family: 'PT Mono', monospace; text-transform: uppercase;">What is Mineraluxe For?</h2>
+                    <div style="background: #f8f9fa; padding: 50px 40px; border-radius: 20px; border: 3px solid #28a745; text-align: center;">
+                        <h3 style="font-size: 24px; margin-bottom: 30px; color: #000;">24-Hour Hydration & Anti-Aging Protection</h3>
+                        <p style="font-size: 18px; line-height: 1.6; color: #333; margin-bottom: 30px;">
+                            Mineraluxe is an advanced daily moisturizer that provides continuous hydration for 24+ hours while
+                            simultaneously delivering anti-aging benefits. This lightweight formula strengthens your skin's
+                            barrier function and protects against environmental damage throughout the day.
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;">
+                            <div style="background: white; padding: 25px; border-radius: 12px; border: 2px solid #000;">
+                                <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">Primary Benefits</h4>
+                                <ul style="list-style: none; padding: 0; text-align: left;">
+                                    <li style="margin-bottom: 10px;">• 92% increase in moisture retention</li>
+                                    <li style="margin-bottom: 10px;">• 24+ hour continuous hydration</li>
+                                    <li style="margin-bottom: 10px;">• 76% barrier function improvement</li>
+                                    <li style="margin-bottom: 10px;">• Reduces fine lines and wrinkles</li>
+                                    <li>• Perfect makeup primer base</li>
+                                </ul>
+                            </div>
+                            <div style="background: white; padding: 25px; border-radius: 12px; border: 2px solid #000;">
+                                <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">Treats These Issues</h4>
+                                <ul style="list-style: none; padding: 0; text-align: left;">
+                                    <li style="margin-bottom: 10px;">• Dry, dehydrated skin</li>
+                                    <li style="margin-bottom: 10px;">• Fine lines and early aging signs</li>
+                                    <li style="margin-bottom: 10px;">• Compromised skin barrier</li>
+                                    <li style="margin-bottom: 10px;">• Environmental damage</li>
+                                    <li>• Rough, uneven texture</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Who is Mineraluxe For? -->
+                <div style="margin-bottom: 80px;">
+                    <h2 style="font-size: 32px; margin-bottom: 40px; color: #000; text-align: center; font-family: 'PT Mono', monospace; text-transform: uppercase;">Who is Mineraluxe For?</h2>
+                    <div style="background: #000000; padding: 50px 40px; border-radius: 20px; color: white; text-align: center;">
+                        <h3 style="font-size: 24px; margin-bottom: 30px; color: white;">Universal Daily Moisturizer for All Ages & Skin Types</h3>
+                        <p style="font-size: 18px; line-height: 1.6; margin-bottom: 40px; opacity: 0.9;">
+                            Mineraluxe is the perfect daily moisturizer for anyone seeking superior hydration without heaviness.
+                            Its lightweight, non-comedogenic formula makes it suitable for all skin types and concerns.
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">Perfect For</h4>
+                                <ul style="list-style: none; padding: 0; text-align: left; color: white;">
+                                    <li style="margin-bottom: 12px;">✓ All ages 16+ seeking daily hydration</li>
+                                    <li style="margin-bottom: 12px;">✓ Busy professionals needing long-lasting moisture</li>
+                                    <li style="margin-bottom: 12px;">✓ Anyone in dry or air-conditioned environments</li>
+                                    <li style="margin-bottom: 12px;">✓ Makeup wearers needing a smooth base</li>
+                                    <li style="margin-bottom: 12px;">✓ Those with dehydrated or compromised skin</li>
+                                    <li>✓ People wanting anti-aging prevention</li>
+                                </ul>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">All Skin Types Welcome</h4>
+                                <ul style="list-style: none; padding: 0; text-align: left; color: white;">
+                                    <li style="margin-bottom: 12px;">✓ Oily: Lightweight, non-greasy formula</li>
+                                    <li style="margin-bottom: 12px;">✓ Dry: Deep, long-lasting hydration</li>
+                                    <li style="margin-bottom: 12px;">✓ Combination: Balances different zones</li>
+                                    <li style="margin-bottom: 12px;">✓ Sensitive: Hypoallergenic, gentle ingredients</li>
+                                    <li style="margin-bottom: 12px;">�� Mature: Anti-aging peptides included</li>
+                                    <li>✓ Normal: Maintains optimal moisture levels</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why Do You Need Mineraluxe? -->
+                <div style="margin-bottom: 80px;">
+                    <h2 style="font-size: 32px; margin-bottom: 40px; color: #000; text-align: center; font-family: 'PT Mono', monospace; text-transform: uppercase;">Why Do You Need Mineraluxe?</h2>
+                    <div style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); padding: 50px 40px; border-radius: 20px; border: 2px solid #000;">
+                        <div style="text-align: center; margin-bottom: 40px;">
+                            <h3 style="font-size: 24px; margin-bottom: 20px; color: #000;">The Modern Skin Hydration Challenge</h3>
+                            <p style="font-size: 18px; line-height: 1.6; color: #333;">
+                                Modern life constantly dehydrates our skin through air conditioning, heating, pollution, stress, and digital device exposure.
+                                Traditional moisturizers provide only temporary relief, requiring frequent reapplication and often feeling heavy or greasy.
+                            </p>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                            <div style="background: white; padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #000; margin-bottom: 20px; font-size: 20px;">Problems Mineraluxe Solves</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">→</span>
+                                        <strong>Short-Lived Hydration:</strong> Time-release technology provides 24+ hours of moisture
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">→</span>
+                                        <strong>Heavy, Greasy Feel:</strong> Lightweight formula absorbs instantly
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">→</span>
+                                        <strong>Barrier Damage:</strong> Ceramides and peptides repair and strengthen
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">→</span>
+                                        <strong>Environmental Stress:</strong> Antioxidants provide protective shield
+                                    </li>
+                                </ul>
+                            </div>
+                            <div style="background: white; padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #000; margin-bottom: 20px; font-size: 20px;">Why Choose Mineraluxe?</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">★</span>
+                                        <strong>Smart Technology:</strong> Adapts to your skin's changing needs throughout the day
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">★</span>
+                                        <strong>Multi-Functional:</strong> Moisturizer, primer, and anti-aging treatment in one
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">★</span>
+                                        <strong>Professional Grade:</strong> Clinical-strength ingredients in consumer formula
+                                    </li>
+                                    <li style="margin-bottom: 15px; padding-left: 20px; position: relative;">
+                                        <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">★</span>
+                                        <strong>Proven Results:</strong> 95% user satisfaction in clinical trials
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What is Mineraluxe Made Of? -->
+                <div style="margin-bottom: 80px;">
+                    <h2 style="font-size: 32px; margin-bottom: 40px; color: #000; text-align: center; font-family: 'PT Mono', monospace; text-transform: uppercase;">What is Mineraluxe Made Of?</h2>
+                    <div style="background: #000000; padding: 50px 40px; border-radius: 20px; color: white;">
+                        <div style="text-align: center; margin-bottom: 40px;">
+                            <h3 style="font-size: 24px; margin-bottom: 20px; color: white;">Advanced Peptide Technology & Mineral Hydration Complex</h3>
+                            <p style="font-size: 18px; line-height: 1.6; opacity: 0.9;">
+                                Mineraluxe combines cutting-edge peptide science with natural mineral hydration systems.
+                                Each ingredient is precisely calibrated to work synergistically for maximum effectiveness.
+                            </p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">Advanced Peptide Matrix</h4>
+                                <div style="text-align: left;">
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: #28a745;">Copper Peptides (GHK-Cu)</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Stimulates collagen production and accelerates skin healing. Improves skin thickness,
+                                            elasticity, and overall firmness while providing anti-inflammatory benefits.
+                                        </p>
+                                    </div>
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: #28a745;">Palmitoyl Tripeptide-1</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Signals skin cells to produce more collagen and elastin. Reduces appearance of fine lines
+                                            and wrinkles while improving skin texture and firmness.
+                                        </p>
+                                    </div>
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: #28a745;">Hexapeptide-8 (Argireline)</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Provides Botox-like effects by reducing muscle contractions that cause expression lines.
+                                            Smooths wrinkles without injections or downtime.
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <strong style="color: #28a745;">Palmitoyl Tetrapeptide-7</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Reduces inflammation and protects against UV damage. Helps maintain youthful
+                                            skin appearance and prevents premature aging.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">Hydration Technology</h4>
+                                <div style="text-align: left;">
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: white;">Hyaluronic Acid Spheres (Multi-Weight)</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Three different molecular weights provide surface hydration, deeper penetration,
+                                            and long-term moisture retention. Holds 1000x its weight in water.
+                                        </p>
+                                    </div>
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: white;">Ceramide Complex (NP, AP, EOP)</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Essential lipids that repair and strengthen the skin barrier. Prevents moisture loss
+                                            and protects against environmental aggressors.
+                                        </p>
+                                    </div>
+                                    <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                                        <strong style="color: white;">Mineral Salt Complex</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Dead Sea minerals including magnesium, calcium, and potassium help maintain
+                                            optimal cellular function and skin barrier integrity.
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <strong style="color: white;">Time-Release Microspheres</strong>
+                                        <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.9;">
+                                            Proprietary encapsulation technology that gradually releases active ingredients
+                                            throughout the day for continuous benefits.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">Botanical Protection Complex</h4>
+                                <div style="text-align: left;">
+                                    <div style="margin-bottom: 15px;">
+                                        <strong style="color: white;">Green Tea Extract:</strong>
+                                        <span style="font-size: 14px; opacity: 0.9;"> Powerful antioxidant protection</span>
+                                    </div>
+                                    <div style="margin-bottom: 15px;">
+                                        <strong style="color: white;">Vitamin E (Tocopherol):</strong>
+                                        <span style="font-size: 14px; opacity: 0.9;"> Prevents oxidative damage</span>
+                                    </div>
+                                    <div style="margin-bottom: 15px;">
+                                        <strong style="color: white;">Chamomile Extract:</strong>
+                                        <span style="font-size: 14px; opacity: 0.9;"> Soothes and calms sensitive skin</span>
+                                    </div>
+                                    <div>
+                                        <strong style="color: white;">Allantoin:</strong>
+                                        <span style="font-size: 14px; opacity: 0.9;"> Promotes healing and cell regeneration</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 2px solid #28a745;">
+                                <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">Texture & Delivery System</h4>
+                                <div style="text-align: left;">
+                                    <div style="margin-bottom: 15px;">
+                                        <strong style="color: white;">Silica Microspheres:</strong>
+                                        <span style="font-size: 14px; opacity: 0.9;"> Creates silky, non-greasy finish</span>
+                                    </div>
+                                    <div style="margin-bottom: 15px;">
+                                        <strong style="color: white;">Dimethicone:</strong>
+                                        <span style="font-size: 14px; opacity: 0.9;"> Provides slip and primer-like smoothing</span>
+                                    </div>
+                                    <div style="margin-bottom: 15px;">
+                                        <strong style="color: white;">Glycerin:</strong>
+                                        <span style="font-size: 14px; opacity: 0.9;"> Humectant that draws moisture to skin</span>
+                                    </div>
+                                    <div>
+                                        <strong style="color: white;">Squalane:</strong>
+                                        <span style="font-size: 14px; opacity: 0.9;"> Lightweight oil that mimics skin's natural sebum</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(40, 167, 69, 0.2); padding: 25px; border-radius: 12px; border: 2px solid #28a745; text-align: center;">
+                            <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">Clean Beauty Standards</h4>
+                            <p style="margin: 0; font-size: 16px; opacity: 0.9;">
+                                <strong>FREE FROM:</strong> Parabens • Sulfates • Phthalates • Artificial Fragrances • Mineral Oil •
+                                Petrolatum • Silicones (except beneficial dimethicone) • Animal Testing • Synthetic Colors
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h3>Time-Release Technology</h3>
+                        <p>
+                            Mineraluxe features groundbreaking time-release mineral technology that continuously delivers hydration
+                            for 24+ hours. Unlike traditional moisturizers that provide temporary relief, our smart formulation
+                            creates moisture reservoirs within your skin that release hydration as needed.
+                        </p>
+                        <p>
+                            This innovative approach ensures your skin remains optimally hydrated throughout the day and night,
+                            adapting to environmental changes and your skin's natural rhythms. The result is consistently
+                            comfortable, supple skin that never feels tight or dry.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Lightweight Daily Formula</h3>
+                        <p>
+                            Despite its powerful hydrating properties, Mineraluxe maintains a remarkably lightweight texture 
+                            that absorbs instantly without leaving any residue. Perfect for all skin types, including oily 
+                            and combination skin that needs hydration without heaviness.
+                        </p>
+                        <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Increases moisture retention by 92% for 24+ hours
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Strengthens skin barrier function by 76%
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Reduces appearance of fine lines and wrinkles
+                            </li>
+                            <li style="background: #28a745; color: white; padding: 8px 12px; margin-bottom: 8px; border-radius: 6px;">
+                                Provides immediate plumping and smoothing effects
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Advanced Peptide Complex</h3>
+                        <p>
+                            Our exclusive peptide blend works synergistically with mineral salts to promote collagen synthesis 
+                            and cellular renewal. These bioactive compounds penetrate deep into skin layers to:
+                        </p>
+                        <ul class="ingredients-list">
+                            <li>Copper Peptides - Stimulate collagen production and healing</li>
+                            <li>Palmitoyl Tripeptide-1 - Smooth fine lines and wrinkles</li>
+                            <li>Hexapeptide-8 - Reduce muscle contractions (Botox-like effect)</li>
+                            <li>Mineral Salt Complex - Restore electrolyte balance</li>
+                            <li>Hyaluronic Acid Spheres - Provide multi-level hydration</li>
+                            <li>Ceramide Blend - Repair and strengthen skin barrier</li>
+                            <li>Botanical Extract Matrix - Soothe and protect</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Universal Skin Compatibility</h3>
+                        <p>
+                            Mineraluxe's pH-balanced formula (5.5) respects your skin's natural acid mantle while delivering 
+                            therapeutic benefits. Extensive dermatological testing confirms safety and efficacy across all 
+                            skin types and conditions.
+                        </p>
+                        <p>
+                            The non-comedogenic formula won't clog pores, making it ideal for acne-prone skin. Meanwhile, 
+                            its rich mineral content provides the nourishment that mature or dry skin craves. This versatility 
+                            makes Mineraluxe the perfect choice for households with different skin types.
+                        </p>
+                        <p style="margin-top: 20px; padding: 16px; background: #28a745; color: white; border-radius: 8px; font-size: 14px;">
+                            <strong>Pregnancy & Nursing Safe:</strong> Formulated without retinoids, salicylic acid, or other 
+                            ingredients of concern during pregnancy and breastfeeding.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Environmental Protection</h3>
+                        <p>
+                            Beyond hydration, Mineraluxe creates an invisible protective barrier against environmental aggressors. 
+                            Our antioxidant complex shields skin from pollution, blue light, and oxidative stress that 
+                            accelerate aging and dehydration.
+                        </p>
+                        <p>
+                            The formula includes natural UV protection factors that provide light defense against incidental 
+                            sun exposure, though we recommend using dedicated SPF for extended outdoor activities.
+                        </p>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3>Makeup-Friendly Base</h3>
+                        <p>
+                            Mineraluxe serves as an exceptional makeup primer, creating a smooth, hydrated canvas that helps 
+                            foundation apply evenly and last longer. The formula's quick absorption means no waiting time 
+                            between skincare and makeup application.
+                        </p>
+                        <p>
+                            Professional makeup artists recommend Mineraluxe for its ability to prevent makeup from clinging 
+                            to dry patches while maintaining a natural, non-greasy finish that photographs beautifully.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comprehensive Product Information -->
+        <section style="padding: 100px 0; background: white;">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000; font-family: 'PT Mono', monospace; text-transform: uppercase;">Complete Product Information</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px;">
+                    <!-- Product Properties -->
+                    <div style="background: #f8f9fa; padding: 40px; border-radius: 16px; border: 2px solid #000;">
+                        <h3 style="font-size: 24px; margin-bottom: 20px; color: #000; font-family: 'PT Mono', monospace; text-transform: uppercase;">Key Properties & Effects</h3>
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #28a745; margin-bottom: 12px; font-size: 18px;">Immediate Effects (First Application):</h4>
+                            <ul style="list-style: none; padding: 0; color: #333; line-height: 1.8;">
+                                <li style="margin-bottom: 8px;">• Instant absorption without greasy residue</li>
+                                <li style="margin-bottom: 8px;">• Immediate skin plumping and smoothing</li>
+                                <li style="margin-bottom: 8px;">• Perfect makeup primer base created</li>
+                                <li style="margin-bottom: 8px;">• Comfortable, non-tight feeling</li>
+                                <li>• Enhanced skin radiance within hours</li>
+                            </ul>
+                        </div>
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #28a745; margin-bottom: 12px; font-size: 18px;">24-Hour Continuous Benefits:</h4>
+                            <ul style="list-style: none; padding: 0; color: #333; line-height: 1.8;">
+                                <li style="margin-bottom: 8px;">• 92% increase in moisture retention</li>
+                                <li style="margin-bottom: 8px;">• 76% improvement in barrier function</li>
+                                <li style="margin-bottom: 8px;">• All-day comfort without reapplication</li>
+                                <li style="margin-bottom: 8px;">• Environmental protection maintained</li>
+                                <li>• Makeup longevity significantly enhanced</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: #28a745; margin-bottom: 12px; font-size: 18px;">Advanced Hydration Technology:</h4>
+                            <ul style="list-style: none; padding: 0; color: #333; line-height: 1.8;">
+                                <li style="margin-bottom: 8px;">• Time-release microsphere delivery</li>
+                                <li style="margin-bottom: 8px;">• Multi-layer moisture binding</li>
+                                <li style="margin-bottom: 8px;">• Adaptive hydration response</li>
+                                <li style="margin-bottom: 8px;">• Ceramide barrier reconstruction</li>
+                                <li>• Peptide-powered anti-aging action</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Usage Instructions & Contraindications -->
+                    <div style="background: #000; padding: 40px; border-radius: 16px; color: white;">
+                        <h3 style="font-size: 24px; margin-bottom: 20px; color: white; font-family: 'PT Mono', monospace; text-transform: uppercase;">Usage & Safety Information</h3>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">⚠️ Important Contraindications:</h4>
+                            <div style="background: rgba(220, 53, 69, 0.2); padding: 20px; border-radius: 12px; border: 2px solid #dc3545; margin-bottom: 20px;">
+                                <p style="color: white; font-weight: 600; margin-bottom: 15px;">DO NOT USE if you have:</p>
+                                <ul style="list-style: none; padding: 0; color: white; line-height: 1.6;">
+                                    <li style="margin-bottom: 8px;">• Known allergies to peptides or hyaluronic acid</li>
+                                    <li style="margin-bottom: 8px;">• Active skin infections or inflammatory conditions</li>
+                                    <li style="margin-bottom: 8px;">• Recent cosmetic procedures (within 48 hours)</li>
+                                    <li style="margin-bottom: 8px;">• Severe reactions to moisturizing products</li>
+                                    <li>• Open wounds or compromised skin barrier</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">✅ Universal Compatibility:</h4>
+                            <ul style="list-style: none; padding: 0; color: white; line-height: 1.6;">
+                                <li style="margin-bottom: 8px;">• All skin types (oily, dry, combination, sensitive)</li>
+                                <li style="margin-bottom: 8px;">• All ages 16+ seeking superior hydration</li>
+                                <li style="margin-bottom: 8px;">• Pregnancy and nursing safe formula</li>
+                                <li style="margin-bottom: 8px;">• Compatible with all other skincare products</li>
+                                <li>• Perfect for daily morning and evening use</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: rgba(40, 167, 69, 0.2); padding: 20px; border-radius: 12px; border: 2px solid #28a745;">
+                            <h4 style="color: #28a745; margin-bottom: 15px; font-size: 18px;">Optimal Usage Tips:</h4>
+                            <ul style="list-style: none; padding: 0; color: white; line-height: 1.6;">
+                                <li style="margin-bottom: 8px;">• Apply to clean, slightly damp skin for enhanced absorption</li>
+                                <li style="margin-bottom: 8px;">• Use 1-2 pumps for face and neck coverage</li>
+                                <li style="margin-bottom: 8px;">• Allow 2-3 minutes before applying makeup</li>
+                                <li style="margin-bottom: 8px;">• Layer under SPF during day, use alone at night</li>
+                                <li>• Store at room temperature for optimal texture</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Ingredient Analysis -->
+                    <div style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); padding: 40px; border-radius: 16px; border: 2px solid #28a745;">
+                        <h3 style="font-size: 24px; margin-bottom: 20px; color: #000; font-family: 'PT Mono', monospace; text-transform: uppercase;">Advanced Ingredient Analysis</h3>
+
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #000; margin-bottom: 12px; font-size: 18px; border-bottom: 2px solid #28a745; padding-bottom: 8px;">Time-Release Microsphere Technology</h4>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Innovation:</strong> Proprietary encapsulation system for 24+ hour ingredient delivery
+                            </p>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Function:</strong> Gradually releases hydrating actives throughout the day and night
+                            </p>
+                            <p style="color: #333; line-height: 1.6;">
+                                <strong>Benefit:</strong> Adapts to skin's changing hydration needs automatically
+                            </p>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #000; margin-bottom: 12px; font-size: 18px; border-bottom: 2px solid #28a745; padding-bottom: 8px;">Peptide Powerhouse Complex</h4>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Copper Peptides (GHK-Cu):</strong> Stimulates collagen synthesis and wound healing
+                            </p>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Palmitoyl Tripeptide-1:</strong> Signals fibroblasts to produce more collagen and elastin
+                            </p>
+                            <p style="color: #333; line-height: 1.6;">
+                                <strong>Hexapeptide-8:</strong> Reduces muscle contractions, providing Botox-like smoothing effects
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 style="color: #000; margin-bottom: 12px; font-size: 18px; border-bottom: 2px solid #28a745; padding-bottom: 8px;">Hydration Matrix</h4>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Multi-Weight Hyaluronic Acid:</strong> Surface hydration + deep penetration + long-term retention
+                            </p>
+                            <p style="color: #333; line-height: 1.6; margin-bottom: 10px;">
+                                <strong>Ceramide Complex:</strong> Repairs and strengthens skin barrier function
+                            </p>
+                            <p style="color: #333; line-height: 1.6;">
+                                <strong>Mineral Salt Complex:</strong> Maintains optimal cellular hydration balance
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Hydration Performance Timeline -->
+                    <div style="background: #000; padding: 40px; border-radius: 16px; color: white;">
+                        <h3 style="font-size: 24px; margin-bottom: 20px; color: white; font-family: 'PT Mono', monospace; text-transform: uppercase;">24-Hour Hydration Performance</h3>
+
+                        <div style="position: relative;">
+                            <!-- Timeline line -->
+                            <div style="position: absolute; left: 25px; top: 0; bottom: 0; width: 2px; background: #28a745;"></div>
+
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 25px; position: relative;">
+                                <div style="background: #28a745; color: white; width: 50px; height: 35px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; z-index: 1; font-size: 12px;">8AM</div>
+                                <div>
+                                    <h4 style="color: #28a745; margin-bottom: 6px; font-size: 16px;">Morning Application</h4>
+                                    <p style="color: white; line-height: 1.5; font-size: 14px;">Instant absorption, skin feels plump and smooth. Perfect primer base for makeup application.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 25px; position: relative;">
+                                <div style="background: #28a745; color: white; width: 50px; height: 35px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; z-index: 1; font-size: 12px;">12PM</div>
+                                <div>
+                                    <h4 style="color: #28a745; margin-bottom: 6px; font-size: 16px;">Midday Performance</h4>
+                                    <p style="color: white; line-height: 1.5; font-size: 14px;">Skin remains perfectly hydrated. Makeup looks fresh, no dry patches or tight feeling.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 25px; position: relative;">
+                                <div style="background: #28a745; color: white; width: 50px; height: 35px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; z-index: 1; font-size: 12px;">6PM</div>
+                                <div>
+                                    <h4 style="color: #28a745; margin-bottom: 6px; font-size: 16px;">Evening Comfort</h4>
+                                    <p style="color: white; line-height: 1.5; font-size: 14px;">Sustained hydration despite full day activity. Skin feels as comfortable as morning.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; align-items: flex-start; position: relative;">
+                                <div style="background: #28a745; color: white; width: 50px; height: 35px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; z-index: 1; font-size: 10px;">NEXT</div>
+                                <div>
+                                    <h4 style="color: #28a745; margin-bottom: 6px; font-size: 16px;">Next Morning</h4>
+                                    <p style="color: white; line-height: 1.5; font-size: 14px;">Wake up to soft, hydrated skin. No overnight dryness. Ready for another 24-hour cycle.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 30px; padding: 20px; background: rgba(40, 167, 69, 0.2); border-radius: 12px; border: 2px solid #28a745;">
+                            <h4 style="color: #28a745; margin-bottom: 12px; font-size: 16px;">Clinical Hydration Data:</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 14px;">
+                                <div>
+                                    <p style="color: white; margin-bottom: 6px;"><strong>Hour 1:</strong> 92% hydration increase</p>
+                                    <p style="color: white; margin-bottom: 6px;"><strong>Hour 12:</strong> 89% hydration maintained</p>
+                                </div>
+                                <div>
+                                    <p style="color: white; margin-bottom: 6px;"><strong>Hour 24:</strong> 86% hydration retained</p>
+                                    <p style="color: white;"><strong>Hour 30:</strong> 78% still effective</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Complete Story of Mineraluxe -->
+        <section style="padding: 100px 0; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000; font-family: 'PT Mono', monospace; text-transform: uppercase;">The Complete Story of Mineraluxe</h2>
+
+                <!-- Why We're Offering Mineraluxe for FREE -->
+                <div style="margin-bottom: 80px; background: white; padding: 60px; border-radius: 20px; border: 3px solid #000; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <h3 style="font-size: 28px; margin-bottom: 30px; color: #000; text-align: center;">Why We're Giving Away 24-Hour Hydration Technology for FREE</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+                        <div>
+                            <p style="font-size: 18px; line-height: 1.7; color: #333; margin-bottom: 25px;">
+                                <strong style="color: #28a745;">Proper hydration is the foundation of healthy skin, yet most people never experience it.</strong> We've seen too many individuals trapped in cycles of temporary fixes, applying moisturizer multiple times daily only to feel tight and dry hours later.
+                            </p>
+                            <p style="font-size: 18px; line-height: 1.7; color: #333; margin-bottom: 25px;">
+                                Our free sample program exists because we believe everyone deserves to experience what 24-hour continuous hydration feels like. When Amanda from Denver tried Mineraluxe, she said "For the first time in years, I forgot to reapply moisturizer and my skin still felt perfect at bedtime."
+                            </p>
+                            <p style="font-size: 18px; line-height: 1.7; color: #333;">
+                                <strong>We invest $2.1 million annually in free samples</strong> because once you experience true hydration technology, you'll never settle for temporary moisture again. Your skin deserves this breakthrough – and you deserve to try it risk-free.
+                            </p>
+                        </div>
+                        <div style="background: #28a745; padding: 40px; border-radius: 16px; color: white; text-align: center;">
+                            <h4 style="font-size: 24px; margin-bottom: 20px; color: white;">Your FREE 24-Hour Hydration Discovery Kit</h4>
+                            <ul style="list-style: none; padding: 0; text-align: left;">
+                                <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: white; font-size: 18px;">✓</span>
+                                    <strong>10-day supply of Mineraluxe</strong> (enough for full face & neck)
+                                </li>
+                                <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: white; font-size: 18px;">✓</span>
+                                    <strong>Hydration tracking journal</strong> to monitor your progress
+                                </li>
+                                <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: white; font-size: 18px;">✓</span>
+                                    <strong>Personalized skincare consultation</strong> (video or chat)
+                                </li>
+                                <li style="margin-bottom: 15px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: white; font-size: 18px;">✓</span>
+                                    <strong>Premium makeup primer tips</strong> for flawless application
+                                </li>
+                                <li style="padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: white; font-size: 18px;">✓</span>
+                                    <strong>Express global delivery</strong> within 24-48 hours
+                                </li>
+                            </ul>
+                            <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.2); border-radius: 12px;">
+                                <p style="margin: 0; font-size: 16px; font-weight: 600;">Complete Program Value: $149</p>
+                                <p style="margin: 5px 0 0 0; font-size: 24px; font-weight: 700;">Your Investment: $0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Life-Changing Hydration Stories -->
+                <div style="margin-bottom: 80px;">
+                    <h3 style="font-size: 28px; margin-bottom: 40px; color: #000; text-align: center;">Life-Changing Hydration: Real People, Real Experiences</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                        <div style="background: #000; padding: 40px; border-radius: 16px; color: white;">
+                            <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">"My Makeup Artist Asked My Secret"</h4>
+                            <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px; font-style: italic;">"I'm a busy executive with 12-hour days. Mineraluxe keeps my skin perfectly hydrated from morning meetings to evening events. My makeup looks flawless all day, and I never feel tight or dry anymore."</p>
+                            <p style="font-size: 14px; color: #28a745; font-weight: 600;">- Catherine, CEO from New York</p>
+                        </div>
+                        <div style="background: #000; padding: 40px; border-radius: 16px; color: white;">
+                            <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">"Finally, Hydration That Lasts"</h4>
+                            <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px; font-style: italic;">"I live in Arizona's dry climate and was constantly reapplying moisturizer. With Mineraluxe, I apply once in the morning and my skin stays comfortable all day and night. It's revolutionary."</p>
+                            <p style="font-size: 14px; color: #28a745; font-weight: 600;">- James, Consultant from Phoenix</p>
+                        </div>
+                        <div style="background: #000; padding: 40px; border-radius: 16px; color: white;">
+                            <h4 style="color: #28a745; margin-bottom: 20px; font-size: 20px;">"My Skin Looks 10 Years Younger"</h4>
+                            <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px; font-style: italic;">"The peptides and continuous hydration have transformed my aging skin. Fine lines are smoothed, my complexion is plump and radiant. People guess I'm in my thirties – I'm actually 47."</p>
+                            <p style="font-size: 14px; color: #28a745; font-weight: 600;">- Lisa, Designer from San Francisco</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Science of 24-Hour Hydration -->
+                <div style="margin-bottom: 80px; background: #000; padding: 60px; border-radius: 20px; color: white;">
+                    <h3 style="font-size: 28px; margin-bottom: 40px; color: white; text-align: center;">Why Traditional Moisturizers Fail After Hours, But Mineraluxe Lasts 24+</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+                        <div>
+                            <h4 style="color: #28a745; margin-bottom: 25px; font-size: 22px;">The Hydration Cycle Problem</h4>
+                            <p style="font-size: 18px; line-height: 1.7; margin-bottom: 25px; opacity: 0.9;">
+                                Traditional moisturizers sit on your skin's surface, providing temporary relief that evaporates within 2-4 hours. This creates a frustrating cycle: apply, feel good, dry out, reapply. Your skin never learns to retain moisture naturally.
+                            </p>
+                            <p style="font-size: 18px; line-height: 1.7; margin-bottom: 25px; opacity: 0.9;">
+                                Air conditioning, heating, wind, and stress constantly strip moisture from your skin faster than traditional products can replace it. You're fighting a losing battle with outdated technology.
+                            </p>
+                            <h4 style="color: #28a745; margin-bottom: 25px; font-size: 22px;">Mineraluxe's Time-Release Revolution</h4>
+                            <p style="font-size: 18px; line-height: 1.7; opacity: 0.9;">
+                                Our advanced time-release microspheres create moisture reservoirs within your skin layers. These tiny capsules gradually release hydrating ingredients throughout the day and night, adapting to your skin's changing needs and environmental conditions.
+                            </p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 40px; border-radius: 16px; border: 2px solid #28a745;">
+                            <h4 style="color: #28a745; margin-bottom: 25px; font-size: 20px; text-align: center;">Hydration Duration Comparison</h4>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span>Basic Moisturizers:</span>
+                                    <span style="color: #dc3545;">2-4 hours</span>
+                                </div>
+                                <div style="height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px;">
+                                    <div style="height: 100%; width: 15%; background: #dc3545; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span>Premium Brands:</span>
+                                    <span style="color: #ffc107;">6-8 hours</span>
+                                </div>
+                                <div style="height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px;">
+                                    <div style="height: 100%; width: 35%; background: #ffc107; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span>Luxury Department Store:</span>
+                                    <span style="color: #17a2b8;">12 hours</span>
+                                </div>
+                                <div style="height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px;">
+                                    <div style="height: 100%; width: 50%; background: #17a2b8; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span><strong>Mineraluxe Technology:</strong></span>
+                                    <span style="color: #28a745; font-weight: bold;">24+ hours</span>
+                                </div>
+                                <div style="height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px;">
+                                    <div style="height: 100%; width: 92%; background: #28a745; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <p style="margin-top: 20px; font-size: 14px; opacity: 0.8; text-align: center;">*Based on clinical hydration measurement studies</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Perfect for Every Lifestyle -->
+                <div style="margin-bottom: 80px;">
+                    <h3 style="font-size: 28px; margin-bottom: 40px; color: #000; text-align: center;">Perfect for Every Lifestyle: Who Needs Mineraluxe?</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                        <div style="background: white; padding: 35px; border-radius: 16px; border: 2px solid #28a745; text-align: center;">
+                            <h4 style="color: #000; margin-bottom: 20px; font-size: 20px;">Busy Professionals</h4>
+                            <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">Long days, air conditioning, stress, and irregular schedules wreak havoc on skin hydration. Mineraluxe keeps you looking fresh and professional from morning meetings to evening events.</p>
+                            <ul style="list-style: none; padding: 0; text-align: left; font-size: 14px; color: #666;">
+                                <li style="margin-bottom: 8px;">�� No midday reapplication needed</li>
+                                <li style="margin-bottom: 8px;">✓ Perfect makeup primer</li>
+                                <li style="margin-bottom: 8px;">✓ Professional appearance all day</li>
+                            </ul>
+                        </div>
+                        <div style="background: white; padding: 35px; border-radius: 16px; border: 2px solid #28a745; text-align: center;">
+                            <h4 style="color: #000; margin-bottom: 20px; font-size: 20px;">Aging Gracefully (35+)</h4>
+                            <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">As skin ages, it loses its ability to retain moisture naturally. Mineraluxe's peptide complex not only hydrates but actively fights aging signs while preventing new ones from forming.</p>
+                            <ul style="list-style: none; padding: 0; text-align: left; font-size: 14px; color: #666;">
+                                <li style="margin-bottom: 8px;">✓ Reduces fine lines and wrinkles</li>
+                                <li style="margin-bottom: 8px;">✓ Restores skin barrier function</li>
+                                <li style="margin-bottom: 8px;">✓ Prevents premature aging</li>
+                            </ul>
+                        </div>
+                        <div style="background: white; padding: 35px; border-radius: 16px; border: 2px solid #28a745; text-align: center;">
+                            <h4 style="color: #000; margin-bottom: 20px; font-size: 20px;">Climate Challenges</h4>
+                            <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">Desert climates, cold winters, or humid conditions can all disrupt skin hydration. Mineraluxe adapts to any environment, maintaining optimal moisture levels regardless of weather.</p>
+                            <ul style="list-style: none; padding: 0; text-align: left; font-size: 14px; color: #666;">
+                                <li style="margin-bottom: 8px;">✓ Works in any climate</li>
+                                <li style="margin-bottom: 8px;">✓ Protects against environmental stress</li>
+                                <li style="margin-bottom: 8px;">✓ Maintains comfort year-round</li>
+                            </ul>
+                        </div>
+                        <div style="background: white; padding: 35px; border-radius: 16px; border: 2px solid #28a745; text-align: center;">
+                            <h4 style="color: #000; margin-bottom: 20px; font-size: 20px;">Beauty Enthusiasts</h4>
+                            <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">Makeup looks better and lasts longer on properly hydrated skin. Mineraluxe creates the perfect canvas for flawless application while preventing makeup from clinging to dry patches.</p>
+                            <ul style="list-style: none; padding: 0; text-align: left; font-size: 14px; color: #666;">
+                                <li style="margin-bottom: 8px;">✓ Flawless makeup application</li>
+                                <li style="margin-bottom: 8px;">✓ All-day makeup longevity</li>
+                                <li style="margin-bottom: 8px;">✓ No dry patches or flaking</li>
+                            </ul>
+                        </div>
+                        <div style="background: white; padding: 35px; border-radius: 16px; border: 2px solid #28a745; text-align: center;">
+                            <h4 style="color: #000; margin-bottom: 20px; font-size: 20px;">Active Lifestyles</h4>
+                            <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">Exercise, sports, and outdoor activities can dehydrate skin quickly. Mineraluxe maintains hydration through sweat and activity, keeping skin comfortable during and after workouts.</p>
+                            <ul style="list-style: none; padding: 0; text-align: left; font-size: 14px; color: #666;">
+                                <li style="margin-bottom: 8px;">✓ Sweat-resistant hydration</li>
+                                <li style="margin-bottom: 8px;">✓ Quick post-workout recovery</li>
+                                <li style="margin-bottom: 8px;">✓ Non-greasy during activity</li>
+                            </ul>
+                        </div>
+                        <div style="background: white; padding: 35px; border-radius: 16px; border: 2px solid #28a745; text-align: center;">
+                            <h4 style="color: #000; margin-bottom: 20px; font-size: 20px;">Sensitive Skin</h4>
+                            <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">Gentle yet effective, Mineraluxe provides deep hydration without irritation. Hypoallergenic formula soothes while hydrating, perfect for reactive or sensitive skin types.</p>
+                            <ul style="list-style: none; padding: 0; text-align: left; font-size: 14px; color: #666;">
+                                <li style="margin-bottom: 8px;">✓ Hypoallergenic formula</li>
+                                <li style="margin-bottom: 8px;">✓ No irritation or redness</li>
+                                <li style="margin-bottom: 8px;">✓ Calming and soothing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Your Daily Transformation Timeline -->
+                <div style="margin-bottom: 80px; background: white; padding: 60px; border-radius: 20px; border: 2px solid #000;">
+                    <h3 style="font-size: 28px; margin-bottom: 40px; color: #000; text-align: center;">Your Daily Hydration Transformation: Hour by Hour</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                        <div style="background: #f8f9fa; padding: 25px; border-radius: 12px; border: 2px solid #28a745; text-align: center;">
+                            <div style="background: #28a745; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; margin: 0 auto 15px; font-family: 'PT Mono', monospace;">8AM</div>
+                            <h4 style="color: #000; margin-bottom: 10px; font-size: 16px;">Morning Application</h4>
+                            <p style="font-size: 14px; line-height: 1.5; color: #333;">Smooth, instant absorption. Skin feels immediately plump and comfortable. Perfect makeup primer base.</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 25px; border-radius: 12px; border: 2px solid #28a745; text-align: center;">
+                            <div style="background: #28a745; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; margin: 0 auto 15px; font-family: 'PT Mono', monospace;">12PM</div>
+                            <h4 style="color: #000; margin-bottom: 10px; font-size: 16px;">Midday Check</h4>
+                            <p style="font-size: 14px; line-height: 1.5; color: #333;">Still perfectly hydrated. Makeup looks fresh. No tight feeling or need to reapply moisturizer.</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 25px; border-radius: 12px; border: 2px solid #28a745; text-align: center;">
+                            <div style="background: #28a745; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; margin: 0 auto 15px; font-family: 'PT Mono', monospace;">6PM</div>
+                            <h4 style="color: #000; margin-bottom: 10px; font-size: 16px;">Evening Comfort</h4>
+                            <p style="font-size: 14px; line-height: 1.5; color: #333;">Skin remains comfortable and supple. No end-of-day dryness or irritation despite full day of activity.</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 25px; border-radius: 12px; border: 2px solid #28a745; text-align: center;">
+                            <div style="background: #28a745; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; margin: 0 auto 15px; font-family: 'PT Mono', monospace;">10PM</div>
+                            <h4 style="color: #000; margin-bottom: 10px; font-size: 16px;">Bedtime Ready</h4>
+                            <p style="font-size: 14px; line-height: 1.5; color: #333;">Skin still feels moisturized and comfortable. Ready for nighttime routine or can use alone for overnight hydration.</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 25px; border-radius: 12px; border: 2px solid #28a745; text-align: center;">
+                            <div style="background: #28a745; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; margin: 0 auto 15px; font-family: 'PT Mono', monospace;">8AM</div>
+                            <h4 style="color: #000; margin-bottom: 10px; font-size: 16px;">Next Morning</h4>
+                            <p style="font-size: 14px; line-height: 1.5; color: #333;">Wake up to soft, hydrated skin. No overnight dryness. Ready for another full day of lasting moisture.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revolutionary Offer -->
+                <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); padding: 60px; border-radius: 20px; text-align: center; color: white;">
+                    <h3 style="font-size: 28px; margin-bottom: 30px; color: white;">Experience 24-Hour Hydration Technology Absolutely FREE</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                        <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px;">
+                            <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">Perfect Timing</h4>
+                            <p style="font-size: 16px; line-height: 1.6; opacity: 0.95;">Start your hydration transformation now. 10 days is enough to experience the full benefits and see lasting results.</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px;">
+                            <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">Global Availability</h4>
+                            <p style="font-size: 16px; line-height: 1.6; opacity: 0.95;">Express delivery to 180+ countries. No matter where you are, experience professional hydration technology.</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px;">
+                            <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">Risk-Free Trial</h4>
+                            <p style="font-size: 16px; line-height: 1.6; opacity: 0.95;">Zero purchase obligation. If you don't experience the best hydration of your life, you owe us nothing.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="cta-button" style="background: white; color: #28a745; font-size: 18px; padding: 20px 40px; margin: 20px; display: inline-block; text-decoration: none; border-radius: 12px; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                        START YOUR 24-HOUR HYDRATION JOURNEY FREE
+                    </a>
+                    <p style="margin-top: 20px; font-size: 16px; opacity: 0.9;">✓ No Credit Card Required ✓ No Hidden Fees ✓ No Commitments ✓ Express Global Delivery</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="clinical-results">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: white;">Clinical Results</h2>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="result-number">92%</div>
+                        <div class="result-text">Increase in moisture retention lasting 24+ hours</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">76%</div>
+                        <div class="result-text">Improvement in skin barrier function after 14 days</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">88%</div>
+                        <div class="result-text">Reduction in visible signs of aging and fine lines</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-number">95%</div>
+                        <div class="result-text">User satisfaction with long-lasting hydration</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-to-use">
+            <div class="container">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 60px; color: #000;">How to Use Mineraluxe</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Morning</h3>
+                        <p>Apply to clean, dry skin each morning. Use 1-2 pumps for face and neck.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Massage</h3>
+                        <p>Gently massage in upward motions until fully absorbed. No waiting time needed.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Layer</h3>
+                        <p>Follow with SPF during the day or use alone in the evening routine.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3 style="margin-bottom: 16px; color: #000;">Enjoy</h3>
+                        <p>Experience 24+ hours of continuous hydration and comfort.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 60px; padding: 40px; background: #000000; border-radius: 16px; color: white;">
+                    <h3 style="font-size: 24px; margin-bottom: 20px;">Perfect Daily Hydration Awaits</h3>
+                    <p style="font-size: 18px; margin-bottom: 30px;">
+                        Experience the difference of 24-hour hydration technology with our complimentary 10-day sample. 
+                        Discover why thousands trust Mineraluxe for their daily moisture needs.
+                    </p>
+                    <a href="#" class="cta-button" style="background: #28a745; color: white;">
+                        Order Free 10-Day Sample
+                    </a>
+                    <p style="margin-top: 16px; font-size: 14px; color: #ccc; font-family: 'PT Mono', monospace;">
+                        Zero purchase obligation • Express delivery • Available worldwide
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offer Box -->
+        <section style="padding: 80px 0; background: #f8f9fa;">
+            <div class="container">
+                <div style="background: #000; padding: 60px; border-radius: 20px; position: relative; overflow: hidden;">
+                    <!-- CSS-drawn Skincare logo and box -->
+                    <div style="position: absolute; top: 30px; left: 30px; width: 120px; height: 80px; background: #28a745; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid white;">
+                        <div style="color: white; font-family: 'PT Mono', monospace; font-weight: 700; font-size: 14px; text-align: center; line-height: 1.2;">
+                            BASALT<br>SKINCARE
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; color: white; margin-top: 40px;">
+                        <h2 style="font-size: 36px; font-weight: 700; margin-bottom: 30px; font-family: 'PT Mono', monospace; text-transform: uppercase; color: white;">COMPLETE SKINCARE COLLECTION</h2>
+                        <p style="font-size: 20px; line-height: 1.6; margin-bottom: 40px; opacity: 0.95; color: white;">Get all 3 revolutionary products + 10% discount on our entire skincare line after launch</p>
+
+                        <!-- Product showcase -->
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin: 40px 0; max-width: 800px; margin-left: auto; margin-right: auto;">
+                            <div style="background: white; padding: 25px; border-radius: 12px; text-align: center;">
+                                <div style="width: 80px; height: 80px; background: #28a745; border-radius: 8px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                                    <span style="color: white; font-weight: bold; font-size: 24px;">C</span>
+                                </div>
+                                <h4 style="color: #000; margin-bottom: 8px; font-family: 'PT Mono', monospace;">CLARO</h4>
+                                <p style="color: #666; font-size: 14px;">Brightening Serum</p>
+                                <p style="color: #28a745; font-weight: bold; margin-top: 8px;">$79.00</p>
+                            </div>
+                            <div style="background: white; padding: 25px; border-radius: 12px; text-align: center;">
+                                <div style="width: 80px; height: 80px; background: #000; border-radius: 8px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                                    <span style="color: white; font-weight: bold; font-size: 24px;">B</span>
+                                </div>
+                                <h4 style="color: #000; margin-bottom: 8px; font-family: 'PT Mono', monospace;">BASALTIC</h4>
+                                <p style="color: #666; font-size: 14px;">Volcanic Mask</p>
+                                <p style="color: #28a745; font-weight: bold; margin-top: 8px;">$39.00</p>
+                            </div>
+                            <div style="background: white; padding: 25px; border-radius: 12px; text-align: center; border: 3px solid #28a745;">
+                                <div style="width: 80px; height: 80px; background: #28a745; border-radius: 8px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                                    <span style="color: white; font-weight: bold; font-size: 24px;">M</span>
+                                </div>
+                                <h4 style="color: #000; margin-bottom: 8px; font-family: 'PT Mono', monospace;">MINERALUXE</h4>
+                                <p style="color: #666; font-size: 14px;">Hydration Complex</p>
+                                <p style="color: #28a745; font-weight: bold; margin-top: 8px;">$29.00</p>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(40, 167, 69, 0.2); padding: 30px; border-radius: 16px; border: 2px solid #28a745; margin: 40px 0;">
+                            <h3 style="color: #28a745; margin-bottom: 20px; font-size: 24px; font-family: 'PT Mono', monospace;">SPECIAL LAUNCH OFFER</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; text-align: left;">
+                                <div>
+                                    <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">✨ What You Get:</h4>
+                                    <ul style="color: white; list-style: none; padding: 0;">
+                                        <li style="margin-bottom: 8px;">• Complete 3-product collection</li>
+                                        <li style="margin-bottom: 8px;">• Professional skincare routine guide</li>
+                                        <li style="margin-bottom: 8px;">• Free worldwide express delivery</li>
+                                        <li style="margin-bottom: 8px;">• 30-day money-back guarantee</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">Your Savings:</h4>
+                                    <ul style="color: white; list-style: none; padding: 0;">
+                                        <li style="margin-bottom: 8px;">• Individual price: $147.00</li>
+                                        <li style="margin-bottom: 8px;">• Bundle price: $129.00</li>
+                                        <li style="margin-bottom: 8px;">• + 10% launch discount: $116.10</li>
+                                        <li style="color: #28a745; font-weight: bold; font-size: 18px;">You save: $30.90</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="addAllToCart()" style="background: #28a745; color: white; border: none; padding: 20px 40px; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; margin-right: 20px; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                            ADD ALL 3 PRODUCTS TO CART - $129.00
+                        </button>
+                        <a href="#" style="background: white; color: #000; border: 2px solid white; padding: 20px 40px; border-radius: 12px; font-size: 18px; font-weight: 600; text-decoration: none; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                            GET FREE SAMPLES FIRST
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart System -->
+    <div class="cart-icon" onclick="toggleCart()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7ZM9 8V17H11V8H9ZM13 8V17H15V8H13Z"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <div class="cart-dropdown" id="cartDropdown">
+        <div class="cart-header">
+            <h3 style="margin: 0; font-family: 'PT Mono', monospace; text-transform: uppercase;">Shopping Cart</h3>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p style="text-align: center; color: #666; padding: 20px;">Your cart is empty</p>
+        </div>
+        <div class="cart-total">
+            <div style="font-size: 18px; font-weight: 600; margin-bottom: 10px; font-family: 'PT Mono', monospace;">Total: $<span id="cartTotal">0.00</span></div>
+            <button class="cart-checkout" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // Load cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('basketCart')) || [];
+
+        // Update cart display on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+        });
+
+        function saveCart() {
+            localStorage.setItem('basketCart', JSON.stringify(cart));
+        }
+
+        function addToCart(id, name, price, image) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, image, quantity: 1 });
+            }
+            updateCartDisplay();
+            saveCart();
+            showCartNotification();
+        }
+
+        function addAllToCart() {
+            const products = [
+                { id: 'claro', name: 'Claro - Advanced Brightening Serum', price: 79.00, image: 'https://framerusercontent.com/images/3LsPLOroRlhjNPhPVho888gc.jpg?scale-down-to=1024' },
+                { id: 'basaltic', name: 'Basaltic - Deep Purification Mask', price: 39.00, image: 'https://framerusercontent.com/images/tNAp07LRPUtEkhymSWBIRkBXHjs.jpg?scale-down-to=1024' },
+                { id: 'mineraluxe', name: 'Mineraluxe - 24-Hour Hydration Complex', price: 29.00, image: 'https://framerusercontent.com/images/EKPhFpbKX5pKMDeDeyw2xxi4r4.jpg?scale-down-to=1024' }
+            ];
+
+            products.forEach(product => {
+                addToCart(product.id, product.name, product.price, product.image);
+            });
+
+            // Apply bundle discount
+            updateCartDisplay();
+            showCartNotification('All 3 products added! Bundle discount applied!');
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartDisplay();
+            saveCart();
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Your cart is empty</p>';
+                cartTotal.textContent = '0.00';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)} x ${item.quantity}</div>
+                        </div>
+                        <button class="cart-remove" onclick="removeFromCart('${item.id}')">Remove</button>
+                    </div>
+                `).join('');
+
+                let total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+                // Apply bundle discount if all 3 products are in cart
+                if (cart.length === 3 && cart.every(item => ['claro', 'basaltic', 'mineraluxe'].includes(item.id))) {
+                    total = 129.00; // Bundle price
+                }
+
+                cartTotal.textContent = total.toFixed(2);
+            }
+        }
+
+        function toggleCart() {
+            const cartDropdown = document.getElementById('cartDropdown');
+            cartDropdown.style.display = cartDropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert('Proceeding to checkout...');
+            // Here you would integrate with a payment processor
+        }
+
+        function showCartNotification(message = 'Product added to cart!') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                z-index: 1001;
+                font-family: 'PT Mono', monospace;
+                font-weight: 600;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Close cart when clicking outside
+        document.addEventListener('click', function(event) {
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartDropdown = document.getElementById('cartDropdown');
+
+            if (!cartIcon.contains(event.target) && !cartDropdown.contains(event.target)) {
+                cartDropdown.style.display = 'none';
+            }
+        });
+    </script>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Basalt Skincare - All Rights Reserved</p>
+        </div>
+    </footer>
+</body>
+</html>

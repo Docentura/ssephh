@@ -1,0 +1,3003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature's Way to Healthy Skin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=PT+Mono:wght@400&family=Instrument+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Geist', sans-serif;
+            background: black;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Cart System Styles */
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #000;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .cart-icon:hover {
+            background: #28a745;
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            font-family: 'PT Mono', monospace;
+        }
+
+        .cart-dropdown {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            background: white;
+            border: 3px solid #000;
+            border-radius: 12px;
+            width: 400px;
+            max-height: 500px;
+            overflow-y: auto;
+            z-index: 999;
+            display: none;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .add-to-cart-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'PT Mono', monospace;
+            margin-top: 12px;
+            display: block;
+            width: 100%;
+            min-height: 50px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .add-to-cart-btn:hover {
+            background: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Desktop improvements */
+        @media (min-width: 768px) {
+            .products-grid {
+                gap: 32px;
+                padding: 0 20px;
+            }
+
+            .product-card {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .add-to-cart-btn {
+                font-size: 16px;
+                padding: 18px 28px;
+                min-height: 56px;
+            }
+
+            .product-info {
+                height: auto;
+                margin-bottom: 16px;
+            }
+
+            .product-name, .product-price {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+        }
+
+        .main-container {
+            pointer-events: auto;
+            color: rgb(255, 255, 255);
+            background-color: rgb(0, 0, 0);
+            font: 400 16px Geist, sans-serif;
+        }
+
+        .content-wrapper {
+            font-weight: 400;
+            pointer-events: auto;
+        }
+
+        .inner-wrapper {
+            font-weight: 400;
+            pointer-events: auto;
+        }
+
+        .hero-section {
+            display: flex;
+            align-items: center;
+            background-color: rgb(0, 0, 0);
+            flex-direction: column;
+            font-weight: 400;
+            height: 1305px;
+            justify-content: flex-end;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+            z-index: 1;
+            pointer-events: auto;
+            padding: 32px 32px 16px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 10px;
+            height: 100%;
+            justify-content: flex-end;
+            max-width: 1800px;
+            position: relative;
+            width: 100%;
+            z-index: 2;
+            pointer-events: auto;
+        }
+
+        .hero-main {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            flex-grow: 0.7;
+            font-weight: 400;
+            justify-content: space-between;
+            margin-bottom: 13px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .hero-text-section {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 24px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .hero-title-container {
+            display: flex;
+            align-items: center;
+            font-weight: 400;
+            gap: 10px;
+            justify-content: center;
+            max-width: 700px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .hero-title {
+            color: rgb(255, 255, 255);
+            font-size: 76px;
+            font-weight: 400;
+            letter-spacing: -3.8px;
+            line-height: 83.6px;
+            text-align: center;
+            text-wrap: nowrap;
+            white-space: nowrap;
+            pointer-events: auto;
+        }
+
+        .italic-text {
+            font-family: "Instrument Serif", serif;
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: -3.04px;
+            text-wrap: nowrap;
+            pointer-events: auto;
+        }
+
+        .hero-description-section {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 24px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .hero-description-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 24px;
+            max-width: 500px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .hero-description {
+            color: rgb(228, 228, 228);
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: -0.3008px;
+            line-height: 20px;
+            text-align: center;
+            pointer-events: auto;
+        }
+
+        .shop-button-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 120px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .shop-button {
+            display: inline-flex;
+            align-items: center;
+            backdrop-filter: blur(3px);
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            color: rgb(0, 0, 238);
+            font-weight: 400;
+            gap: 4px;
+            transition-duration: 0.3s;
+            pointer-events: auto;
+            padding: 12px 12px 10px;
+            text-decoration: none;
+        }
+
+        .shop-button:hover {
+            transform: translateY(-2px);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .shop-button-text {
+            color: rgb(255, 255, 255);
+            text-transform: uppercase;
+            pointer-events: auto;
+            font: 400 13px/17px "PT Mono", monospace;
+        }
+
+        .shop-button-icon {
+            fill: rgb(255, 255, 255);
+            height: 16px;
+            width: 16px;
+            pointer-events: auto;
+        }
+
+        .scroll-indicator {
+            display: flex;
+            align-items: center;
+            font-weight: 400;
+            gap: 24px;
+            justify-content: center;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .scroll-text {
+            color: rgb(228, 228, 228);
+            max-width: 400px;
+            text-align: center;
+            text-transform: uppercase;
+            pointer-events: auto;
+            font: 400 13px/17px "PT Mono", monospace;
+        }
+
+        .video-background {
+            font-weight: 400;
+            height: 100%;
+            left: 0px;
+            position: absolute;
+            top: 0px;
+            width: 100%;
+            z-index: -1;
+            pointer-events: auto;
+        }
+
+        .video-overlay {
+            bottom: 0px;
+            filter: brightness(0.71);
+            font-weight: 400;
+            left: 0px;
+            position: absolute;
+            right: 0px;
+            top: 0px;
+            pointer-events: auto;
+        }
+
+        .background-video {
+            display: inline;
+            font-weight: 400;
+            height: 100%;
+            margin-bottom: 23px;
+            object-fit: cover;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .bestsellers-section {
+            display: flex;
+            align-items: center;
+            background-color: rgb(0, 0, 0);
+            flex-direction: column;
+            font-weight: 400;
+            gap: 10px;
+            width: 100%;
+            pointer-events: auto;
+            margin: 0 10px 18px 0;
+            padding: 160px 0 160px 16px;
+        }
+
+        .bestsellers-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 32px;
+            max-width: 1600px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .bestsellers-content {
+            display: flex;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 48px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .section-title-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 16px;
+            pointer-events: auto;
+        }
+
+        .section-title {
+            color: rgb(255, 255, 255);
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: -0.8832px;
+            line-height: 26px;
+            text-align: center;
+            pointer-events: auto;
+        }
+
+        .products-grid {
+            display: grid;
+            font-weight: 400;
+            gap: 16px;
+            grid-template: none / repeat(3, minmax(50px, 1fr));
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 16px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .product-image-container {
+            aspect-ratio: 0.796258 / 1;
+            font-weight: 400;
+            position: relative;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .product-link {
+            display: block;
+            color: rgb(0, 0, 238);
+            font-weight: 400;
+            height: 100%;
+            left: 50%;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: absolute;
+            top: 0px;
+            width: 100%;
+            pointer-events: auto;
+            text-decoration: none;
+        }
+
+        .product-image {
+            display: inline;
+            font-weight: 400;
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            font-weight: 400;
+            height: 15px;
+            justify-content: space-between;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .product-name {
+            color: rgb(255, 255, 255);
+            text-transform: uppercase;
+            pointer-events: auto;
+            font: 400 13px/17px "PT Mono", monospace;
+        }
+
+        .product-price {
+            color: rgb(255, 255, 255);
+            text-transform: uppercase;
+            pointer-events: auto;
+            font: 400 13px/17px "PT Mono", monospace;
+        }
+
+        .categories-section {
+            display: flex;
+            align-items: center;
+            background-color: rgb(0, 0, 0);
+            flex-direction: column;
+            font-weight: 400;
+            gap: 10px;
+            padding-top: 160px;
+            width: 100%;
+            pointer-events: auto;
+            margin-bottom: 21px;
+        }
+
+        .categories-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 32px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .categories-content {
+            display: flex;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 48px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .categories-grid {
+            display: flex;
+            font-weight: 400;
+            height: 624px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .category-card {
+            flex-basis: 0%;
+            flex-grow: 1;
+            font-weight: 400;
+            height: 624px;
+            max-width: 100%;
+            position: relative;
+            pointer-events: auto;
+        }
+
+        .category-link {
+            display: flex;
+            align-items: flex-start;
+            color: rgb(0, 0, 238);
+            flex-direction: column;
+            font-weight: 400;
+            gap: 10px;
+            height: 100%;
+            justify-content: flex-start;
+            max-width: 100%;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+            pointer-events: auto;
+            padding: 32px;
+            text-decoration: none;
+        }
+
+        .category-background {
+            bottom: -1px;
+            font-weight: 400;
+            left: -1px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: absolute;
+            right: -1px;
+            top: -1px;
+            pointer-events: auto;
+        }
+
+        .category-bg-transform {
+            filter: brightness(1);
+            font-weight: 400;
+            height: 100%;
+            left: 0px;
+            position: absolute;
+            top: 0px;
+            width: 100%;
+            z-index: 1;
+            transform: matrix(1.2, 0, 0, 1.2, 0, 28.8936);
+            pointer-events: auto;
+        }
+
+        .category-bg-image {
+            bottom: 0px;
+            font-weight: 400;
+            left: 0px;
+            position: absolute;
+            right: 0px;
+            top: 0px;
+            pointer-events: auto;
+        }
+
+        .category-image {
+            display: inline;
+            font-weight: 400;
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .face-image {
+            object-position: 57.9% 16.6%;
+        }
+
+        .category-content {
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            flex-grow: 0.5;
+            font-weight: 400;
+            height: 100%;
+            justify-content: space-between;
+            position: relative;
+            width: 100%;
+            z-index: 1;
+            pointer-events: auto;
+        }
+
+        .category-title-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 16px;
+            pointer-events: auto;
+        }
+
+        .category-title {
+            color: rgb(255, 255, 255);
+            font-size: 36px;
+            font-weight: 400;
+            letter-spacing: -1.44px;
+            line-height: 43.2px;
+            text-align: center;
+            pointer-events: auto;
+        }
+
+        .category-cta-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 400;
+            gap: 16px;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .about-section {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: min-content;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+            background-color: rgb(0, 0, 0);
+            margin-bottom: 16px;
+            padding: 200px 16px;
+        }
+
+        .about-container {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            height: min-content;
+            justify-content: flex-start;
+            max-width: 1600px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .about-content {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+            height: min-content;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+            will-change: transform;
+        }
+
+        .about-text-container {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            height: min-content;
+            justify-content: center;
+            max-width: 500px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .about-title {
+            border-color: rgb(255, 255, 255);
+            color: rgb(255, 255, 255);
+            outline-color: rgb(255, 255, 255);
+            text-decoration-color: rgb(255, 255, 255);
+            text-emphasis-color: rgb(255, 255, 255);
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            font: 13px/17px "PT Mono", monospace;
+        }
+
+        .about-description {
+            border-color: rgb(255, 255, 255);
+            color: rgb(255, 255, 255);
+            letter-spacing: -0.3008px;
+            outline-color: rgb(255, 255, 255);
+            overflow-wrap: break-word;
+            text-align: center;
+            text-decoration-color: rgb(255, 255, 255);
+            text-emphasis-color: rgb(255, 255, 255);
+            white-space: pre-wrap;
+            white-space-collapse: preserve;
+            word-break: break-word;
+            word-wrap: break-word;
+            font: 15px/20px Geist, "Geist Placeholder", sans-serif;
+        }
+
+        .learn-more-button {
+            align-content: center;
+            align-items: center;
+            backdrop-filter: blur(100px);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+            height: min-content;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: min-content;
+            text-decoration: none;
+        }
+
+        .learn-more-inner {
+            align-content: center;
+            align-items: center;
+            background-color: rgb(0, 0, 0);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            gap: 4px;
+            height: min-content;
+            justify-content: center;
+            position: relative;
+            width: min-content;
+            padding: 12px 12px 10px;
+        }
+
+        .learn-more-text {
+            border-color: rgb(255, 255, 255);
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+            outline-color: rgb(255, 255, 255);
+            text-decoration-color: rgb(255, 255, 255);
+            text-emphasis-color: rgb(255, 255, 255);
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            font: 13px/17px "PT Mono", monospace;
+        }
+
+        .page-background {
+            filter: brightness(0.8);
+            height: 100%;
+            left: 0%;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: absolute;
+            top: 0%;
+            width: 100%;
+            will-change: transform;
+            z-index: -1;
+            transform: matrix(1.2, 0, 0, 1.2, 0, -50);
+            background-color: rgb(255, 255, 255);
+        }
+
+        .about-background {
+            filter: brightness(0.8);
+            height: 100%;
+            left: 0%;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: absolute;
+            top: 0%;
+            width: 100%;
+            will-change: transform;
+            z-index: -1;
+            transform: matrix(1.2, 0, 0, 1.2, 0, -50);
+            background-color: rgba(0, 0, 0, 0);
+        }
+
+        .about-bg-image {
+            aspect-ratio: auto 2000 / 1333;
+            height: 100%;
+            object-fit: cover;
+            overflow-clip-margin: content-box;
+            overflow-x: clip;
+            overflow-y: clip;
+            width: 100%;
+        }
+
+        /* Recent Articles Section */
+        .recent-articles-section {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: min-content;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            padding: 160px 16px;
+            position: relative;
+            width: 100%;
+            background-color: rgb(0, 0, 0);
+        }
+
+        .recent-articles-container {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            height: min-content;
+            justify-content: flex-start;
+            max-width: 1600px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .recent-articles-content {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+            height: min-content;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+            will-change: transform;
+        }
+
+        .recent-articles-title-container {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: min-content;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .recent-articles-title {
+            border-color: rgb(255, 255, 255);
+            color: rgb(255, 255, 255);
+            outline-color: rgb(255, 255, 255);
+            text-decoration-color: rgb(255, 255, 255);
+            text-emphasis-color: rgb(255, 255, 255);
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            z-index: 1;
+            font: 500 22px/26px Geist, "Geist Placeholder", sans-serif;
+            letter-spacing: -0.8832px;
+        }
+
+        .articles-grid {
+            align-content: flex-start;
+            align-items: flex-start;
+            display: flex;
+            gap: 160px;
+            height: min-content;
+            justify-content: center;
+            position: relative;
+            width: 70%;
+        }
+
+        .article-card {
+            align-content: center;
+            align-items: flex-start;
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            display: flex;
+            flex-basis: 0px;
+            flex-grow: 1;
+            gap: 10px;
+            height: min-content;
+            justify-content: flex-start;
+            position: relative;
+            width: 1px;
+            text-decoration: none;
+        }
+
+        .article-content {
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            flex-basis: 0px;
+            flex-grow: 1;
+            position: relative;
+            width: 1px;
+        }
+
+        .article-inner {
+            align-content: flex-start;
+            align-items: flex-start;
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: min-content;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .article-image-container {
+            aspect-ratio: 0.833333 / 1;
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .article-image-wrapper {
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            filter: brightness(1);
+            height: 100%;
+            left: 0px;
+            position: absolute;
+            top: 0px;
+            width: 100%;
+            will-change: transform;
+        }
+
+        .article-image {
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            height: 100%;
+            object-fit: cover;
+            overflow-clip-margin: content-box;
+            overflow-x: clip;
+            overflow-y: clip;
+            width: 100%;
+            aspect-ratio: auto 1600 / 2000;
+        }
+
+        .article-read-more {
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            opacity: 0;
+            position: absolute;
+            right: 24px;
+            text-wrap: nowrap;
+            top: 48px;
+            white-space: pre;
+            white-space-collapse: preserve;
+            will-change: transform;
+        }
+
+        .article-read-more-text {
+            color: rgb(228, 228, 228);
+            cursor: pointer;
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            font: 400 13px/17px "PT Mono", monospace;
+        }
+
+        .article-info {
+            align-content: flex-start;
+            align-items: flex-start;
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            display: flex;
+            height: min-content;
+            justify-content: space-between;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .article-title-container {
+            align-content: center;
+            align-items: flex-start;
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            display: flex;
+            flex-basis: 0px;
+            flex-grow: 0.8;
+            gap: 10px;
+            height: min-content;
+            justify-content: flex-start;
+            position: relative;
+            width: 1px;
+        }
+
+        .article-title-wrapper {
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            display: flex;
+            flex-basis: 0px;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: flex-start;
+            overflow-wrap: break-word;
+            position: relative;
+            white-space: pre-wrap;
+            white-space-collapse: preserve;
+            width: 1px;
+            word-break: break-word;
+            word-wrap: break-word;
+        }
+
+        .article-title {
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+            overflow-wrap: break-word;
+            text-transform: uppercase;
+            white-space: pre-wrap;
+            white-space-collapse: preserve;
+            word-break: break-word;
+            word-wrap: break-word;
+            font: 400 14px/18px "PT Mono", monospace;
+        }
+
+        .article-date-container {
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+        }
+
+        .article-date {
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            font: 400 14px/18px "PT Mono", monospace;
+        }
+
+        /* Questions Section */
+        .questions-section {
+            flex-shrink: 0;
+            height: 978.75px;
+            position: relative;
+            width: 100%;
+            background-color: rgb(0, 0, 0);
+        }
+
+        .questions-container {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            padding: 160px 24px;
+            position: relative;
+            width: 100%;
+        }
+
+        .questions-inner {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            height: min-content;
+            justify-content: flex-start;
+            max-width: 1400px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .questions-header {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: min-content;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .questions-title-section {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: min-content;
+            justify-content: center;
+            max-width: 600px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 50%;
+        }
+
+        .questions-title {
+            color: rgb(255, 255, 255);
+            text-align: center;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            z-index: 1;
+            font: 500 36px/43px Geist, "Geist Placeholder", sans-serif;
+            letter-spacing: -1.44px;
+        }
+
+        .questions-description-section {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: min-content;
+            justify-content: center;
+            max-width: 400px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 50%;
+        }
+
+        .questions-description {
+            color: rgb(255, 255, 255);
+            overflow-wrap: break-word;
+            text-align: center;
+            white-space: pre-wrap;
+            white-space-collapse: preserve;
+            width: 100%;
+            word-break: break-word;
+            word-wrap: break-word;
+            z-index: 1;
+            font: 400 15px/20px Geist, "Geist Placeholder", sans-serif;
+            letter-spacing: -0.3008px;
+        }
+
+        .contact-button-container {
+            position: relative;
+        }
+
+        .contact-button {
+            align-content: center;
+            align-items: center;
+            backdrop-filter: blur(3px);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+            height: min-content;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: min-content;
+            text-decoration: none;
+        }
+
+        .contact-button-inner {
+            align-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            gap: 10px;
+            height: min-content;
+            justify-content: center;
+            padding: 10px 12px;
+            position: relative;
+            width: min-content;
+        }
+
+        .contact-button-text {
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            z-index: 2;
+            font: 400 13px/17px "PT Mono", monospace;
+        }
+
+        .contact-icons {
+            cursor: pointer;
+            height: 20px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 20px;
+            z-index: 2;
+        }
+
+        .contact-icons-inner {
+            align-content: center;
+            align-items: center;
+            cursor: pointer;
+            display: flex;
+            gap: 10px;
+            height: min-content;
+            justify-content: center;
+            position: absolute;
+            right: 1px;
+            top: 50%;
+            width: min-content;
+            transform: matrix(1, 0, 0, 1, 0, -8);
+        }
+
+        .contact-icon {
+            aspect-ratio: 1 / 1;
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+            fill: rgb(255, 255, 255);
+            position: relative;
+            width: 16px;
+        }
+
+        .questions-background {
+            bottom: 0px;
+            height: 100%;
+            left: 0px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: absolute;
+            width: 100%;
+            z-index: 0;
+        }
+
+        .questions-bg-filter {
+            filter: brightness(0.7);
+            height: 100%;
+            left: 0%;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: absolute;
+            top: 0%;
+            width: 100%;
+            z-index: -1;
+        }
+
+        .questions-bg-image {
+            height: 100%;
+            object-fit: cover;
+            overflow-clip-margin: content-box;
+            overflow-x: clip;
+            overflow-y: clip;
+            width: 100%;
+            aspect-ratio: auto 6720 / 4480;
+        }
+
+        .questions-overlay {
+            background-color: rgb(255, 255, 255);
+            bottom: -650px;
+            height: 650px;
+            left: 0px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: absolute;
+            width: 100%;
+            will-change: transform;
+            z-index: 2;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            align-content: center;
+            align-items: center;
+            background-color: rgb(0, 0, 0);
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+            height: min-content;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            padding: 32px 16px 8px;
+            position: relative;
+            width: 100%;
+        }
+
+        .footer-content {
+            align-content: flex-start;
+            align-items: flex-start;
+            display: flex;
+            height: min-content;
+            justify-content: space-between;
+            position: relative;
+            width: 100%;
+        }
+
+        .footer-logo {
+            align-content: center;
+            align-items: center;
+            color: rgb(0, 0, 238);
+            cursor: pointer;
+            display: flex;
+            gap: 0px;
+            height: min-content;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: min-content;
+            text-decoration: none;
+        }
+
+        .footer-logo-text {
+            cursor: pointer;
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            z-index: 10;
+            font: 666 24px/24px "Inter Variable", "Inter Placeholder", sans-serif;
+            font-variation-settings: "opsz" 32, "wght" 666;
+            letter-spacing: -0.24px;
+        }
+
+        .footer-navigation {
+            align-content: flex-start;
+            align-items: flex-start;
+            display: flex;
+            gap: 80px;
+            height: min-content;
+            justify-content: center;
+            position: relative;
+            width: min-content;
+        }
+
+        .footer-nav-section {
+            align-content: flex-start;
+            align-items: flex-start;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            height: min-content;
+            justify-content: flex-start;
+            position: relative;
+            width: min-content;
+        }
+
+        .footer-nav-title {
+            color: rgb(255, 255, 255);
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            font: 400 14px/18px "PT Mono", monospace;
+        }
+
+        .footer-nav-links {
+            align-content: flex-start;
+            align-items: flex-start;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            height: min-content;
+            justify-content: flex-start;
+            position: relative;
+            width: min-content;
+        }
+
+        .footer-nav-link-container {
+            position: relative;
+        }
+
+        .footer-nav-link {
+            align-content: center;
+            align-items: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: min-content;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: min-content;
+            text-decoration: none;
+        }
+
+        .footer-nav-link-inner {
+            align-content: center;
+            align-items: center;
+            cursor: pointer;
+            display: flex;
+            gap: 8px;
+            height: min-content;
+            justify-content: center;
+            position: relative;
+            width: min-content;
+        }
+
+        .footer-nav-link-text {
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            z-index: 2;
+            font: 400 16px/21px Geist, "Geist Placeholder", sans-serif;
+            letter-spacing: -0.3008px;
+        }
+
+        .footer-nav-link-underline {
+            background-color: rgb(255, 255, 255);
+            bottom: 0px;
+            cursor: pointer;
+            height: 1px;
+            left: -60px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: absolute;
+            width: 53px;
+            z-index: 2;
+        }
+
+        .footer-bottom {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            gap: 10px;
+            height: min-content;
+            justify-content: flex-start;
+            position: relative;
+            width: 100%;
+        }
+
+        .footer-newsletter {
+            align-content: flex-start;
+            align-items: flex-start;
+            display: flex;
+            flex-basis: 0px;
+            flex-direction: column;
+            flex-grow: 1;
+            gap: 24px;
+            height: 100px;
+            justify-content: center;
+            max-width: 600px;
+            position: relative;
+            width: 1px;
+        }
+
+        .footer-newsletter-header {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            height: min-content;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .footer-newsletter-title {
+            color: rgb(255, 255, 255);
+            overflow-wrap: break-word;
+            text-transform: uppercase;
+            white-space: pre-wrap;
+            white-space-collapse: preserve;
+            width: 100%;
+            word-break: break-word;
+            word-wrap: break-word;
+            font: 400 14px/18px "PT Mono", monospace;
+        }
+
+        .footer-newsletter-form {
+            align-content: flex-end;
+            align-items: flex-end;
+            display: flex;
+            gap: 8px;
+            height: min-content;
+            justify-content: flex-start;
+            max-width: 300px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .footer-newsletter-label {
+            align-content: flex-start;
+            align-items: flex-start;
+            cursor: default;
+            display: flex;
+            flex-basis: 0px;
+            flex-direction: column;
+            flex-grow: 1;
+            gap: 10px;
+            height: min-content;
+            justify-content: flex-start;
+            position: relative;
+            width: 1px;
+        }
+
+        .footer-newsletter-input-container {
+            background-color: rgb(255, 255, 255);
+            cursor: default;
+            height: 40px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            transition-property: background, box-shadow;
+            width: 100%;
+        }
+
+        .footer-newsletter-input {
+            appearance: auto;
+            border-color: rgb(30, 30, 31);
+            color: rgb(30, 30, 31);
+            cursor: text;
+            display: inline-block;
+            font-family: inter;
+            font-size: 15px;
+            font-weight: 500;
+            height: 100%;
+            letter-spacing: -0.45px;
+            line-height: 15px;
+            overflow-x: clip;
+            overflow-y: clip;
+            text-overflow: ellipsis;
+            text-wrap: nowrap;
+            white-space: nowrap;
+            width: 100%;
+            border: 1px solid rgb(30, 30, 31);
+            padding: 8px 12px;
+        }
+
+        .footer-newsletter-button-container {
+            position: relative;
+        }
+
+        .footer-newsletter-button {
+            align-content: center;
+            align-items: center;
+            appearance: auto;
+            background-color: rgb(0, 0, 0);
+            border-radius: 5px;
+            border-style: outset;
+            cursor: pointer;
+            display: flex;
+            gap: 0px;
+            height: 40px;
+            justify-content: center;
+            padding-left: 24px;
+            padding-right: 24px;
+            position: relative;
+            text-align: center;
+            width: min-content;
+            border-color: rgba(0, 0, 0, 0);
+        }
+
+        .footer-newsletter-button-text {
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+            text-align: center;
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            user-select: none;
+            white-space: pre;
+            white-space-collapse: preserve;
+            font: 400 13px/17px "PT Mono", monospace;
+        }
+
+        .footer-bottom-info {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            height: min-content;
+            justify-content: space-between;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .footer-bottom-left {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-basis: 0px;
+            flex-grow: 1;
+            height: min-content;
+            justify-content: space-between;
+            position: relative;
+            width: 1px;
+        }
+
+        .footer-location {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-basis: 0px;
+            flex-grow: 1;
+            gap: 4px;
+            height: min-content;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+            width: 1px;
+        }
+
+        .footer-location-text {
+            color: rgb(30, 30, 31);
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            font: 400 14px/18px "PT Mono", monospace;
+        }
+
+        .footer-time {
+            color: rgb(30, 30, 31);
+            position: relative;
+            font-family: "PT Mono", monospace;
+            font-size: 15px;
+            line-height: 16px;
+        }
+
+        .footer-bottom-right {
+            align-content: center;
+            align-items: center;
+            display: flex;
+            flex-basis: 0px;
+            flex-grow: 1;
+            gap: 16px;
+            height: 18px;
+            justify-content: flex-end;
+            position: relative;
+            width: 1px;
+        }
+
+        .footer-credit {
+            color: rgb(30, 30, 31);
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            font: 400 14px/18px "PT Mono", monospace;
+        }
+
+        .footer-credit-link {
+            color: rgb(30, 30, 31);
+            cursor: pointer;
+            display: inline;
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            transition-duration: 0.4s;
+            transition-property: color;
+            transition-timing-function: cubic-bezier(0.14, 0.78, 0.56, 1);
+            white-space: pre;
+            white-space-collapse: preserve;
+            font: 400 13px/17px "PT Mono", monospace;
+            text-decoration: none;
+        }
+
+        .footer-copyright {
+            color: rgb(30, 30, 31);
+            text-transform: uppercase;
+            text-wrap: nowrap;
+            white-space: pre;
+            white-space-collapse: preserve;
+            font: 400 14px/18px "PT Mono", monospace;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 48px;
+                line-height: 52px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories-grid {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .category-card {
+                height: 400px;
+            }
+
+            .articles-grid {
+                flex-direction: column;
+                gap: 40px;
+                width: 100%;
+            }
+
+            .questions-title {
+                font-size: 24px;
+                line-height: 28px;
+            }
+
+            .questions-title-section,
+            .questions-description-section {
+                width: 100%;
+            }
+
+            .footer-navigation {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .footer-bottom-left {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .footer-bottom-right {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .free-trial-grid {
+                grid-template-columns: 1fr !important;
+                gap: 24px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="content-wrapper">
+            <div class="inner-wrapper">
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <div class="hero-main">
+                            <div class="hero-text-section">
+                                <div class="hero-title-container">
+                                    <div style="font-weight: 400; pointer-events: auto;">
+                                        <div style="font-weight: 400; pointer-events: auto;">
+                                            <h1 class="hero-title">
+                                                <span class="italic-text">Nature's</span>
+                                                <span style="display: inline; font-weight: 500; text-wrap: nowrap; pointer-events: auto;"></span>
+                                                <span style="font-weight: 400; text-wrap: nowrap; pointer-events: auto;">Way</span>
+                                                <span style="font-weight: 400; text-wrap: nowrap; pointer-events: auto;"> to</span>
+                                                <span style="font-weight: 400; text-wrap: nowrap; pointer-events: auto;"> Healthy,</span>
+                                                <span style="font-weight: 400; text-wrap: nowrap; pointer-events: auto;"> Radiant</span>
+                                                <span style="font-weight: 400; text-wrap: nowrap; pointer-events: auto;"> Skin.</span>
+                                            </h1>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hero-description-section">
+                                    <div class="hero-description-container">
+                                        <div class="hero-description">
+                                            <strong style="color: rgb(255, 255, 255); font-size: 18px; font-weight: 600; display: block; margin-bottom: 16px; font-family: 'Geist', sans-serif;">
+                                                FREE SKINCARE SAMPLES - TRY BEFORE YOU BUY
+                                            </strong>
+                                            Experience professional-grade skincare without spending a penny. Our revolutionary volcanic mineral collection
+                                            is now available as complimentary samples - choose any products, get them delivered free worldwide within 24-48 hours.
+                                            No purchase required, no commitments, just pure science-backed skincare delivered to your door.
+                                        </div>
+
+                                        <!-- Free Trial Benefits Bar -->
+                                        <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin: 24px 0; padding: 20px; background-color: rgba(255, 255, 255, 0.1); border-radius: 8px; backdrop-filter: blur(10px);">
+                                            <div style="display: flex; align-items: center; gap: 8px; color: rgb(255, 255, 255); font-size: 14px; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                                                <span style="font-size: 16px;">✓</span>
+                                                <span>100% Free Samples</span>
+                                            </div>
+                                            <div style="display: flex; align-items: center; gap: 8px; color: rgb(255, 255, 255); font-size: 14px; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                                                <span style="font-size: 16px;">✓</span>
+                                                <span>24-48h Delivery</span>
+                                            </div>
+                                            <div style="display: flex; align-items: center; gap: 8px; color: rgb(255, 255, 255); font-size: 14px; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                                                <span style="font-size: 16px;">✓</span>
+                                                <span>No Purchase Required</span>
+                                            </div>
+                                            <div style="display: flex; align-items: center; gap: 8px; color: rgb(255, 255, 255); font-size: 14px; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                                                <span style="font-size: 16px;">✓</span>
+                                                <span>Worldwide Shipping</span>
+                                            </div>
+                                        </div>
+                                        <div class="shop-button-container">
+                                            <div style="font-weight: 400; pointer-events: auto;">
+                                                <div style="font-weight: 400; pointer-events: auto;">
+                                                    <a href="#bestsellers" class="shop-button">
+                                                        <div class="shop-button-text">Get FREE Samples Now</div>
+                                                        <div style="font-weight: 400; pointer-events: auto;">
+                                                            <div style="font-weight: 400; pointer-events: auto;">
+                                                                <svg viewBox="0 0 16 16" class="shop-button-icon">
+                                                                    <path d="M8.5 3.5L12 7H9v4H7V7H4l3.5-3.5z"/>
+                                                                </svg>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scroll-indicator">
+                                <div style="font-weight: 400; pointer-events: auto;">
+                                    <div class="scroll-text">Scroll Down</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-background">
+                        <div class="video-overlay">
+                            <video 
+                                src="https://framerusercontent.com/assets/6FnBv2UYa7WjvtkO6rywveXzqA.mp4"
+                                loop
+                                preload="auto"
+                                poster="https://framerusercontent.com/images/6Ttbc3AmgHQ3wCge31Lp0XxHsM.jpg"
+                                muted
+                                playsinline
+                                autoplay
+                                class="background-video">
+                            </video>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Why Free Skincare Section -->
+            <section style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); padding: 100px 16px; position: relative;">
+                <div style="max-width: 1400px; margin: 0 auto; text-align: center;">
+                    <div style="max-width: 900px; margin: 0 auto 60px;">
+                        <h2 style="color: rgb(30, 30, 31); font-size: 42px; font-weight: 500; line-height: 1.2; margin-bottom: 24px; font-family: 'Geist', sans-serif; letter-spacing: -1.5px;">
+                            Why We Offer <span style="color: #28a745; font-style: italic; font-family: 'Instrument Serif', serif;">Free Samples</span> of Professional Skincare
+                        </h2>
+                        <p style="color: rgb(60, 60, 60); font-size: 18px; line-height: 1.6; font-family: 'Geist', sans-serif; letter-spacing: -0.2px;">
+                            At Basalt, we believe exceptional skincare should be accessible to everyone. That's why we've eliminated the financial barrier
+                            to trying professional-grade products. Our free sample program isn't a marketing gimmick - it's our commitment to letting
+                            your skin experience the transformation before making any investment.
+                        </p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; margin-bottom: 60px;">
+                        <div style="background: white; padding: 40px 32px; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.05);">
+                            <div style="background: #28a745; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                                <span style="color: white; font-size: 36px;">S</span>
+                            </div>
+                            <h3 style="color: rgb(30, 30, 31); font-size: 22px; font-weight: 600; margin-bottom: 16px; font-family: 'Geist', sans-serif;">
+                                Science-Backed Formulations
+                            </h3>
+                            <p style="color: rgb(80, 80, 80); font-size: 16px; line-height: 1.5; font-family: 'Geist', sans-serif;">
+                                Every Basalt product contains clinically-proven volcanic minerals combined with organic botanicals.
+                                Our formulations undergo rigorous testing to ensure maximum efficacy and skin compatibility across all skin types.
+                            </p>
+                        </div>
+
+                        <div style="background: white; padding: 40px 32px; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.05);">
+                            <div style="background: #000000; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                                <span style="color: white; font-size: 36px;">V</span>
+                            </div>
+                            <h3 style="color: rgb(30, 30, 31); font-size: 22px; font-weight: 600; margin-bottom: 16px; font-family: 'Geist', sans-serif;">
+                                Volcanic Mineral Technology
+                            </h3>
+                            <p style="color: rgb(80, 80, 80); font-size: 16px; line-height: 1.5; font-family: 'Geist', sans-serif;">
+                                Sourced from pristine volcanic regions, our mineral complex provides deep purification, cellular renewal,
+                                and natural detoxification. These rare earth elements penetrate deep into skin layers for lasting transformation.
+                            </p>
+                        </div>
+
+                        <div style="background: white; padding: 40px 32px; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.05);">
+                            <div style="background: #ffffff; border: 2px solid #000000; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                                <span style="color: black; font-size: 36px;">D</span>
+                            </div>
+                            <h3 style="color: rgb(30, 30, 31); font-size: 22px; font-weight: 600; margin-bottom: 16px; font-family: 'Geist', sans-serif;">
+                                Express Global Delivery
+                            </h3>
+                            <p style="color: rgb(80, 80, 80); font-size: 16px; line-height: 1.5; font-family: 'Geist', sans-serif;">
+                                Your free samples ship within 24 hours via express courier to over 180 countries. Track your package in real-time
+                                and receive your skincare collection typically within 24-48 hours, completely free of charge.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="background: #000000; padding: 48px 40px; border-radius: 20px; color: white; border: 3px solid #28a745;">
+                        <h3 style="font-size: 28px; font-weight: 600; margin-bottom: 20px; font-family: 'Geist', sans-serif;">
+                            Complete Skincare Routine - All Products Available FREE
+                        </h3>
+                        <p style="font-size: 18px; line-height: 1.5; margin-bottom: 24px; opacity: 0.95; font-family: 'Geist', sans-serif;">
+                            Choose any combination from our complete collection: Cleansers, Serums, Moisturizers, Treatments,
+                            Masks, and Specialized Care products. Build your perfect routine risk-free.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
+                            <span style="background: #28a745; color: white; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-family: 'PT Mono', monospace; text-transform: uppercase;">7-Day Trial Sizes</span>
+                            <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-family: 'PT Mono', monospace; text-transform: uppercase;">Professional Grade</span>
+                            <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-family: 'PT Mono', monospace; text-transform: uppercase;">All Skin Types</span>
+                            <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-family: 'PT Mono', monospace; text-transform: uppercase;">Dermatologist Tested</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bestsellers-section" id="bestsellers">
+                <div class="bestsellers-container">
+                    <div class="bestsellers-content">
+                        <div class="section-title-container">
+                            <div style="background: linear-gradient(135deg, #111 0%, #000 100%); padding: 60px 40px; border-radius: 20px; margin-bottom: 60px; border: 1px solid rgba(255,255,255,0.1);">
+                                <div class="section-title" style="font-size: 32px; margin-bottom: 24px; color: rgb(255, 255, 255);">Most Popular FREE Samples</div>
+                                <div style="max-width: 900px; text-align: center; margin: 0 auto;">
+                                    <p style="color: rgb(255, 255, 255); font-size: 18px; line-height: 1.6; letter-spacing: -0.2px; margin-bottom: 32px; font-family: 'Geist', sans-serif;">
+                                        These breakthrough formulations have transformed over 50,000 skincare routines worldwide. Each product combines
+                                        rare volcanic minerals with potent botanical actives for visible results in just 7-14 days.
+                                        <strong style="color: #007bff;">Order any combination completely free</strong> - no purchase necessary,
+                                        no subscription, just professional skincare delivered to your door.
+                                    </p>
+
+                                    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: 8px; background: #e8f5e8; padding: 12px 20px; border-radius: 25px;">
+                                            <span style="color: #28a745; font-weight: bold;">✓</span>
+                                            <span style="color: #155724; font-size: 14px; font-weight: 500; font-family: 'PT Mono', monospace;">FREE 7-14 Day Supply</span>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: 8px; background: #e3f2fd; padding: 12px 20px; border-radius: 25px;">
+                                            <span style="color: #1976d2; font-weight: bold;">✓</span>
+                                            <span style="color: #0d47a1; font-size: 14px; font-weight: 500; font-family: 'PT Mono', monospace;">Express Worldwide Shipping</span>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: 8px; background: #fce4ec; padding: 12px 20px; border-radius: 25px;">
+                                            <span style="color: #c2185b; font-weight: bold;">✓</span>
+                                            <span style="color: #880e4f; font-size: 14px; font-weight: 500; font-family: 'PT Mono', monospace;">No Commitments</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="products-grid">
+                            <div class="product-card">
+                                <div class="product-image-container">
+                                    <a href="claro-product.html" class="product-link" style="transform: matrix(1, 0, 0, 1, -261.328, 0);">
+                                        <div style="font-weight: 400; pointer-events: auto;">
+                                            <img 
+                                                src="https://framerusercontent.com/images/3LsPLOroRlhjNPhPVho888gc.jpg?scale-down-to=1024"
+                                                alt="Claro Product"
+                                                class="product-image"
+                                                width="1749"
+                                                height="2000"
+                                                loading="lazy">
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-name">Claro</div>
+                                    <div class="product-price">$79.00</div>
+                                </div>
+                                <div style="margin-top: 16px; padding: 20px; background: #111; border-radius: 12px; border: 2px solid #28a745;">
+                                    <h4 style="color: rgb(255, 255, 255); font-size: 16px; font-weight: 600; margin-bottom: 12px; font-family: 'Geist', sans-serif;">
+                                        Revolutionary Brightening Complex
+                                    </h4>
+                                    <p style="color: rgb(200, 200, 200); font-size: 14px; line-height: 1.5; margin-bottom: 12px; font-family: 'Geist', sans-serif;">
+                                        Advanced vitamin C serum with volcanic ash micro-particles for gentle exfoliation and cellular renewal.
+                                        Clinically proven to reduce dark spots by 67% in 14 days while boosting hydration levels by 84%.
+                                    </p>
+                                    <div style="background: #28a745; padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+                                        <p style="color: white; font-size: 13px; font-weight: 600; margin: 0; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                                            FREE 14-Day Sample + Express Delivery Worldwide
+                                        </p>
+                                    </div>
+                                    <button onclick="addToCart('claro', 'Claro - Advanced Brightening Serum', 79.00, 'https://framerusercontent.com/images/3LsPLOroRlhjNPhPVho888gc.jpg?scale-down-to=1024')" class="add-to-cart-btn">Get FREE Sample & Add to Cart - $79.00</button>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                        <span style="background: #000000; color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-family: 'PT Mono', monospace;">Vitamin C 15%</span>
+                                        <span style="background: #000000; color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-family: 'PT Mono', monospace;">Volcanic Ash</span>
+                                        <span style="background: #000000; color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-family: 'PT Mono', monospace;">Hyaluronic Acid</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card">
+                                <div class="product-image-container">
+                                    <a href="basaltic-product.html" class="product-link" style="transform: matrix(1, 0, 0, 1, -261.336, 0);">
+                                        <div style="font-weight: 400; pointer-events: auto;">
+                                            <img 
+                                                src="https://framerusercontent.com/images/tNAp07LRPUtEkhymSWBIRkBXHjs.jpg?scale-down-to=1024"
+                                                alt="Basaltic Product"
+                                                class="product-image"
+                                                width="1749"
+                                                height="2000"
+                                                loading="lazy">
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-name">Basaltic</div>
+                                    <div class="product-price">$39.00</div>
+                                </div>
+                                <div style="margin-top: 16px; padding: 20px; background: #111; border-radius: 12px; border: 2px solid #28a745;">
+                                    <h4 style="color: rgb(255, 255, 255); font-size: 16px; font-weight: 600; margin-bottom: 12px; font-family: 'Geist', sans-serif;">
+                                        Deep Purification Volcanic Mask
+                                    </h4>
+                                    <p style="color: rgb(200, 200, 200); font-size: 14px; line-height: 1.5; margin-bottom: 12px; font-family: 'Geist', sans-serif;">
+                                        Premium volcanic clay combined with mineral salts draws out impurities while infusing skin with essential nutrients.
+                                        Reduces pore appearance by 73% and removes excess oil without stripping natural moisture barriers.
+                                    </p>
+                                    <div style="background: #000000; padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+                                        <p style="color: white; font-size: 13px; font-weight: 600; margin: 0; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                                            FREE Sample + 24-48h Express Delivery to 180+ Countries
+                                        </p>
+                                    </div>
+                                    <button onclick="addToCart('basaltic', 'Basaltic - Deep Purification Mask', 39.00, 'https://framerusercontent.com/images/tNAp07LRPUtEkhymSWBIRkBXHjs.jpg?scale-down-to=1024')" class="add-to-cart-btn">Get FREE Sample & Add to Cart - $39.00</button>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                        <span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-family: 'PT Mono', monospace;">Volcanic Clay</span>
+                                        <span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-family: 'PT Mono', monospace;">Dead Sea Minerals</span>
+                                        <span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-family: 'PT Mono', monospace;">Charcoal Extract</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card">
+                                <div class="product-image-container">
+                                    <a href="mineraluxe-product.html" class="product-link" style="transform: matrix(1, 0, 0, 1, -261.336, 0);">
+                                        <div style="font-weight: 400; pointer-events: auto;">
+                                            <img 
+                                                src="https://framerusercontent.com/images/EKPhFpbKX5pKMDeDeyw2xxi4r4.jpg?scale-down-to=1024"
+                                                alt="Mineraluxe Product"
+                                                class="product-image"
+                                                width="1750"
+                                                height="2000"
+                                                loading="lazy">
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-name">Mineraluxe</div>
+                                    <div class="product-price">$29.00</div>
+                                </div>
+                                <div style="margin-top: 16px; padding: 20px; background: #111; border-radius: 12px; border: 2px solid #28a745;">
+                                    <h4 style="color: rgb(255, 255, 255); font-size: 16px; font-weight: 600; margin-bottom: 12px; font-family: 'Geist', sans-serif;">
+                                        24-Hour Hydration Complex
+                                    </h4>
+                                    <p style="color: rgb(200, 200, 200); font-size: 14px; line-height: 1.5; margin-bottom: 12px; font-family: 'Geist', sans-serif;">
+                                        Lightweight daily moisturizer with time-release mineral technology. Provides continuous hydration for 24+ hours
+                                        while strengthening skin barrier function. Increases moisture retention by 92% with anti-aging peptides.
+                                    </p>
+                                    <div style="background: #28a745; padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+                                        <p style="color: white; font-size: 13px; font-weight: 600; margin: 0; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                                            FREE Sample Kit - Zero Purchase Obligation
+                                        </p>
+                                    </div>
+                                    <button onclick="addToCart('mineraluxe', 'Mineraluxe - 24-Hour Hydration Complex', 29.00, 'https://framerusercontent.com/images/EKPhFpbKX5pKMDeDeyw2xxi4r4.jpg?scale-down-to=1024')" class="add-to-cart-btn">Get FREE Sample & Add to Cart - $29.00</button>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                        <span style="background: #000000; color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-family: 'PT Mono', monospace;">Peptide Complex</span>
+                                        <span style="background: #000000; color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-family: 'PT Mono', monospace;">Mineral Salts</span>
+                                        <span style="background: #000000; color: white; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-family: 'PT Mono', monospace;">Botanical Extract</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="categories-section">
+                <div class="categories-container">
+                    <div class="categories-content">
+                        <div class="section-title-container">
+                            <div class="section-title" style="color: rgb(255, 255, 255);">Our Products</div>
+                        </div>
+                        <div class="categories-grid">
+                            <div class="category-card">
+                                <a href="https://basalt.framer.website/shop/category/face" class="category-link">
+                                    <div class="category-background">
+                                        <div class="category-bg-transform">
+                                            <div class="category-bg-image">
+                                                <img 
+                                                    src="https://framerusercontent.com/images/uBSUjICuetscV95oLWXIJRgh4.webp"
+                                                    alt="Face Products"
+                                                    class="category-image face-image"
+                                                    width="1442"
+                                                    height="2000"
+                                                    loading="lazy">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="category-content">
+                                        <div class="category-title-container">
+                                            <div class="category-title">Face</div>
+                                        </div>
+                                        <div class="category-cta-container"></div>
+                                    </div>
+                                </a>
+                            </div>
+                            
+                            <div class="category-card">
+                                <a href="https://basalt.framer.website/shop/category/body" class="category-link">
+                                    <div class="category-background">
+                                        <div class="category-bg-transform">
+                                            <div class="category-bg-image">
+                                                <img 
+                                                    src="https://framerusercontent.com/images/RqpL8sbksXkD8OpXfCtAaNE.webp"
+                                                    alt="Body Products"
+                                                    class="category-image"
+                                                    width="2000"
+                                                    height="1333"
+                                                    loading="lazy">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="category-content">
+                                        <div class="category-title-container">
+                                            <div class="category-title">Body</div>
+                                        </div>
+                                        <div class="category-cta-container"></div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="about-section">
+                <div class="about-container">
+                    <div class="about-content">
+                        <div class="about-text-container" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;">
+                                <h2 class="about-title" style="font-size: 36px; margin-bottom: 32px; text-align: center;">About Basalt Skincare</h2>
+                            </div>
+                            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; width: 100%;">
+                                <p class="about-description" style="text-align: center; line-height: 1.8; font-size: 18px; margin-bottom: 32px;">
+                                    Basalt Skincare represents a revolutionary breakthrough in natural skincare science, meticulously combining the extraordinary purifying power of authentic volcanic minerals with premium botanical ingredients sourced from around the world. Our comprehensive product collection features advanced cleansers, potent serums, luxurious moisturizers, and professional-grade treatments - each formula scientifically engineered to work in perfect harmony with your skin's natural biological processes.
+                                </p>
+                                <p class="about-description" style="text-align: center; line-height: 1.8; font-size: 18px; margin-bottom: 32px;">
+                                    Founded on the principle that exceptional skincare should be accessible to everyone, we've revolutionized the industry by offering complimentary full-size samples of any product in our exclusive collection. Our mission is simple: let your skin experience the transformation before you make any financial commitment. We provide free express delivery to over 180 countries worldwide, with no hidden fees, no subscriptions, and absolutely no obligations.
+                                </p>
+                                <p class="about-description" style="text-align: center; line-height: 1.8; font-size: 18px; margin-bottom: 32px;">
+                                    Every Basalt product harnesses rare volcanic ash from active volcanic regions, combined with cutting-edge peptide technology, advanced hyaluronic acid complexes, and clinically-proven botanical extracts. Our laboratory-tested formulations deliver visible results within 7-14 days, with many customers reporting dramatic improvements in skin texture, hydration, and overall radiance after just one week of use.
+                                </p>
+                                <p class="about-description" style="text-align: center; line-height: 1.8; font-size: 18px;">
+                                    Join over 50,000 satisfied customers worldwide who have discovered the transformative power of volcanic skincare. Experience professional-grade results in the comfort of your home, backed by our commitment to natural ingredients, scientific innovation, and your complete satisfaction.
+                                </p>
+                            </div>
+                            <div style="display: contents;">
+                                <div style="position: relative;">
+                                    <a href="#" class="learn-more-button">
+                                        <div class="learn-more-inner">
+                                            <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 2;">
+                                                <p class="learn-more-text">Learn More</p>
+                                            </div>
+                                            <div style="cursor: pointer; height: 20px; overflow-x: hidden; overflow-y: hidden; position: relative; width: 20px; z-index: 2;">
+                                                <div style="align-content: center; align-items: center; cursor: pointer; display: flex; gap: 10px; height: min-content; justify-content: center; position: absolute; right: 1px; top: 50%; width: min-content; transform: matrix(1, 0, 0, 1, 0, -8);">
+                                                    <div style="aspect-ratio: 1 / 1; border-color: rgb(255, 255, 255); color: rgb(255, 255, 255); cursor: pointer; fill: rgb(255, 255, 255); outline-color: rgb(255, 255, 255); position: relative; text-decoration-color: rgb(255, 255, 255); text-emphasis-color: rgb(255, 255, 255); width: 16px;">
+                                                        <svg viewBox="0 0 16 16" style="aspect-ratio: 1 / 1; border-color: rgb(255, 255, 255); color: rgb(255, 255, 255); cursor: pointer; fill: rgb(255, 255, 255); height: 100%; outline-color: rgb(255, 255, 255); text-decoration-color: rgb(255, 255, 255); text-emphasis-color: rgb(255, 255, 255); width: 100%;">
+                                                            <path d="M8.5 3.5L12 7H9v4H7V7H4l3.5-3.5z"/>
+                                                        </svg>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-background">
+                    <div style="bottom: 0px; left: 0px; position: absolute; right: 0px; top: 0px;">
+                        <img 
+                            src="https://framerusercontent.com/images/HdGV3nK5gxpoNRJKyHpIDwAoGI.webp"
+                            alt="About Background"
+                            class="about-bg-image"
+                            width="2000"
+                            height="1333"
+                            loading="lazy">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Special Offer Black Box -->
+            <section style="padding: 80px 16px; background: #000;">
+                <div style="max-width: 1400px; margin: 0 auto;">
+                    <div style="background: #000; padding: 60px 40px; border-radius: 20px; position: relative; overflow: hidden;">
+                        <!-- CSS-drawn Skincare logo and box -->
+                        <div style="position: absolute; top: 30px; left: 30px; width: 120px; height: 80px; background: #28a745; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid white;">
+                            <div style="color: white; font-family: 'PT Mono', monospace; font-weight: 700; font-size: 14px; text-align: center; line-height: 1.2;">
+                                BASALT<br>SKINCARE
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; color: white; margin-top: 40px;">
+                            <h2 style="font-size: 36px; font-weight: 700; margin-bottom: 30px; font-family: 'PT Mono', monospace; text-transform: uppercase; color: white;">COMPLETE SKINCARE COLLECTION</h2>
+                            <p style="font-size: 20px; line-height: 1.6; margin-bottom: 40px; opacity: 0.95; color: white;">Get all 3 revolutionary products + 10% discount on our entire skincare line after launch</p>
+
+                            <!-- Product showcase -->
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin: 40px 0; max-width: 800px; margin-left: auto; margin-right: auto;">
+                                <div style="background: #111; border: 2px solid #28a745; padding: 25px; border-radius: 12px; text-align: center;">
+                                    <div style="width: 80px; height: 80px; background: #28a745; border-radius: 8px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                                        <span style="color: white; font-weight: bold; font-size: 24px;">C</span>
+                                    </div>
+                                    <h4 style="color: #fff; margin-bottom: 8px; font-family: 'PT Mono', monospace;">CLARO</h4>
+                                    <p style="color: #ccc; font-size: 14px;">Brightening Serum</p>
+                                    <p style="color: #28a745; font-weight: bold; margin-top: 8px;">$79.00</p>
+                                </div>
+                                <div style="background: #111; border: 2px solid #28a745; padding: 25px; border-radius: 12px; text-align: center;">
+                                    <div style="width: 80px; height: 80px; background: #000; border-radius: 8px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                                        <span style="color: white; font-weight: bold; font-size: 24px;">B</span>
+                                    </div>
+                                    <h4 style="color: #fff; margin-bottom: 8px; font-family: 'PT Mono', monospace;">BASALTIC</h4>
+                                    <p style="color: #ccc; font-size: 14px;">Volcanic Mask</p>
+                                    <p style="color: #28a745; font-weight: bold; margin-top: 8px;">$39.00</p>
+                                </div>
+                                <div style="background: #111; border: 2px solid #28a745; padding: 25px; border-radius: 12px; text-align: center;">
+                                    <div style="width: 80px; height: 80px; background: #28a745; border-radius: 8px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+                                        <span style="color: white; font-weight: bold; font-size: 24px;">M</span>
+                                    </div>
+                                    <h4 style="color: #fff; margin-bottom: 8px; font-family: 'PT Mono', monospace;">MINERALUXE</h4>
+                                    <p style="color: #ccc; font-size: 14px;">Hydration Complex</p>
+                                    <p style="color: #28a745; font-weight: bold; margin-top: 8px;">$29.00</p>
+                                </div>
+                            </div>
+
+                            <div style="background: rgba(40, 167, 69, 0.2); padding: 30px; border-radius: 16px; border: 2px solid #28a745; margin: 40px 0;">
+                                <h3 style="color: #28a745; margin-bottom: 20px; font-size: 24px; font-family: 'PT Mono', monospace;">SPECIAL LAUNCH OFFER</h3>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: left;">
+                                    <div>
+                                        <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">What You Get:</h4>
+                                        <ul style="color: white; list-style: none; padding: 0;">
+                                            <li style="margin-bottom: 8px;">• Complete 3-product collection</li>
+                                            <li style="margin-bottom: 8px;">• Professional skincare routine guide</li>
+                                            <li style="margin-bottom: 8px;">• Free worldwide express delivery</li>
+                                            <li style="margin-bottom: 8px;">• 30-day money-back guarantee</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 style="color: white; margin-bottom: 15px; font-size: 18px;">Your Savings:</h4>
+                                        <ul style="color: white; list-style: none; padding: 0;">
+                                            <li style="margin-bottom: 8px;">• Individual price: $147.00</li>
+                                            <li style="margin-bottom: 8px;">• Bundle price: $129.00</li>
+                                            <li style="margin-bottom: 8px;">• + 10% launch discount: $116.10</li>
+                                            <li style="color: #28a745; font-weight: bold; font-size: 18px;">You save: $30.90</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 40px;">
+                                <button onclick="addAllToCart()" style="background: #28a745; color: white; border: none; padding: 20px 40px; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; margin-right: 20px; font-family: 'PT Mono', monospace; text-transform: uppercase; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(40,167,69,0.4); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(40,167,69,0.5)';" onmouseout="this.style.transform='translateY(0px)'; this.style.boxShadow='0 6px 20px rgba(40,167,69,0.4)';">
+                                    ADD ALL 3 PRODUCTS TO CART - $129.00 (SAVE $30!)
+                                </button><br>
+                                <a href="#bestsellers" style="background: #ffffff; color: #000; border: 3px solid #28a745; padding: 20px 40px; border-radius: 12px; font-size: 18px; font-weight: 600; text-decoration: none; font-family: 'PT Mono', monospace; text-transform: uppercase; box-shadow: 0 4px 12px rgba(40,167,69,0.3); transition: all 0.3s ease;" onmouseover="this.style.background='#28a745'; this.style.color='white';" onmouseout="this.style.background='#ffffff'; this.style.color='#000';">
+                                    GET FREE SAMPLES FIRST
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Free Trial Section -->
+            <section style="align-content: center; align-items: center; background-color: rgb(0, 0, 0); display: flex; flex-direction: column; gap: 10px; height: min-content; justify-content: center; overflow-x: hidden; overflow-y: hidden; padding: 120px 16px; position: relative; width: 100%;">
+                <div style="align-content: center; align-items: center; display: flex; flex-direction: column; gap: 48px; height: min-content; justify-content: flex-start; max-width: 1200px; overflow-x: hidden; overflow-y: hidden; position: relative; width: 100%;">
+                    <div style="align-content: center; align-items: center; display: flex; flex-direction: column; gap: 24px; height: min-content; justify-content: center; max-width: 800px; overflow-x: hidden; overflow-y: hidden; position: relative; width: 100%;">
+                        <h2 style="color: rgb(255, 255, 255); font-size: 32px; font-weight: 500; letter-spacing: -1.28px; line-height: 38px; text-align: center; text-transform: uppercase; font-family: 'PT Mono', monospace;">
+                            Experience Basalt Risk-Free
+                        </h2>
+                        <p style="color: rgb(255, 255, 255); font-size: 16px; line-height: 24px; letter-spacing: -0.32px; text-align: center; font-family: 'Geist', sans-serif;">
+                            Discover why thousands trust Basalt for their daily skincare routine. We're so confident in our products that we offer
+                            complimentary samples of our entire collection. Choose any combination of products and we'll deliver them directly to you.
+                        </p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; width: 100%; max-width: 1000px;">
+                        <div style="background-color: #111; border: 2px solid #28a745; border-radius: 8px; padding: 32px 24px; text-align: center; box-shadow: 0 2px 16px rgba(255,255,255,0.1);">
+                            <div style="margin-bottom: 20px;">
+                                <div style="background-color: rgb(40, 167, 69); border-radius: 50%; width: 60px; height: 60px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;">
+                                    <span style="color: white; font-size: 24px; font-weight: bold;">1</span>
+                                </div>
+                                <h3 style="color: rgb(255, 255, 255); font-size: 18px; font-weight: 500; margin-bottom: 12px; font-family: 'Geist', sans-serif;">Choose Your Products</h3>
+                                <p style="color: rgb(200, 200, 200); font-size: 14px; line-height: 20px; font-family: 'Geist', sans-serif;">
+                                    Select any products from our complete Basalt collection. Mix and match cleansers, serums, moisturizers,
+                                    and treatments to create your personalized skincare routine.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div style="background-color: #111; border: 2px solid #28a745; border-radius: 8px; padding: 32px 24px; text-align: center; box-shadow: 0 2px 16px rgba(255,255,255,0.1);">
+                            <div style="margin-bottom: 20px;">
+                                <div style="background-color: rgb(40, 167, 69); border-radius: 50%; width: 60px; height: 60px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;">
+                                    <span style="color: white; font-size: 24px; font-weight: bold;">2</span>
+                                </div>
+                                <h3 style="color: rgb(255, 255, 255); font-size: 18px; font-weight: 500; margin-bottom: 12px; font-family: 'Geist', sans-serif;">Free Express Delivery</h3>
+                                <p style="color: rgb(200, 200, 200); font-size: 14px; line-height: 20px; font-family: 'Geist', sans-serif;">
+                                    We'll ship your sample collection within 24 hours via express delivery. No shipping fees, no minimum order,
+                                    no hidden costs. Available worldwide with tracking included.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div style="background-color: #111; border: 2px solid #28a745; border-radius: 8px; padding: 32px 24px; text-align: center; box-shadow: 0 2px 16px rgba(255,255,255,0.1);">
+                            <div style="margin-bottom: 20px;">
+                                <div style="background-color: rgb(40, 167, 69); border-radius: 50%; width: 60px; height: 60px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;">
+                                    <span style="color: white; font-size: 24px; font-weight: bold;">3</span>
+                                </div>
+                                <h3 style="color: rgb(255, 255, 255); font-size: 18px; font-weight: 500; margin-bottom: 12px; font-family: 'Geist', sans-serif;">Experience the Difference</h3>
+                                <p style="color: rgb(200, 200, 200); font-size: 14px; line-height: 20px; font-family: 'Geist', sans-serif;">
+                                    Try each product for 7-14 days to experience the transformative effects. See how volcanic minerals
+                                    and botanical extracts work together to reveal your healthiest skin.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="align-content: center; align-items: center; display: flex; flex-direction: column; gap: 16px; height: min-content; justify-content: center; max-width: 600px; overflow-x: hidden; overflow-y: hidden; position: relative; width: 100%;">
+                        <a href="#" style="align-content: center; align-items: center; background-color: rgb(40, 167, 69); border-radius: 6px; color: white; cursor: pointer; display: flex; gap: 8px; height: min-content; justify-content: center; padding: 16px 32px; text-decoration: none; transition: all 0.3s ease;">
+                            <span style="color: white; font-size: 15px; font-weight: 500; text-transform: uppercase; font-family: 'PT Mono', monospace;">Order Free Samples Now</span>
+                            <svg viewBox="0 0 16 16" style="fill: white; height: 16px; width: 16px;">
+                                <path d="M8.5 3.5L12 7H9v4H7V7H4l3.5-3.5z"/>
+                            </svg>
+                        </a>
+                        <p style="color: rgb(180, 180, 180); font-size: 13px; line-height: 18px; text-align: center; font-family: 'Geist', sans-serif;">
+                            No purchase required • Free worldwide shipping • No commitments • Cancel anytime
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Articles Section -->
+            <section class="recent-articles-section">
+                <div class="recent-articles-container">
+                    <div class="recent-articles-content">
+                        <div class="recent-articles-title-container">
+                            <h2 class="recent-articles-title">Recent Articles</h2>
+                        </div>
+                        <div class="articles-grid">
+                            <a href="https://basalt.framer.website/articles/skincare-simplified-expert-tips" class="article-card">
+                                <div class="article-content">
+                                    <div class="article-inner">
+                                        <div class="article-image-container">
+                                            <div class="article-image-wrapper">
+                                                <div style="bottom: 0px; left: 0px; position: absolute; right: 0px; top: 0px;">
+                                                    <img
+                                                        src="https://framerusercontent.com/images/sTH6fV6TXhPvNy1I6vyY7DhyCo.webp?scale-down-to=1024"
+                                                        alt="Skincare Simplified"
+                                                        class="article-image"
+                                                        width="1600"
+                                                        height="2000"
+                                                        loading="lazy">
+                                                </div>
+                                            </div>
+                                            <div class="article-read-more">
+                                                <p class="article-read-more-text">Read More</p>
+                                            </div>
+                                        </div>
+                                        <div class="article-info">
+                                            <div class="article-title-container">
+                                                <div class="article-title-wrapper">
+                                                    <h3 class="article-title">Skincare Simplified: Expert Tips</h3>
+                                                </div>
+                                            </div>
+                                            <div class="article-date-container">
+                                                <p class="article-date">01.02.2025</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="https://basalt.framer.website/articles/the-natural-path-to-better-skin" class="article-card">
+                                <div class="article-content">
+                                    <div class="article-inner">
+                                        <div class="article-image-container">
+                                            <div class="article-image-wrapper">
+                                                <div style="bottom: 0px; left: 0px; position: absolute; right: 0px; top: 0px;">
+                                                    <img
+                                                        src="https://framerusercontent.com/images/e4jisQRLH6GOUGHADVJnJ39ekk.webp?scale-down-to=1024"
+                                                        alt="The Natural Path to Better Skin"
+                                                        class="article-image"
+                                                        width="1333"
+                                                        height="2000"
+                                                        loading="lazy">
+                                                </div>
+                                            </div>
+                                            <div class="article-read-more">
+                                                <p class="article-read-more-text">Read More</p>
+                                            </div>
+                                        </div>
+                                        <div class="article-info">
+                                            <div class="article-title-container">
+                                                <div class="article-title-wrapper">
+                                                    <h3 class="article-title">The Natural Path to Better Skin</h3>
+                                                </div>
+                                            </div>
+                                            <div class="article-date-container">
+                                                <p class="article-date">01.02.2025</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Questions Section -->
+            <section class="questions-section">
+                <div class="questions-container">
+                    <div class="questions-inner">
+                        <div class="questions-header">
+                            <div class="questions-title-section">
+                                <h2 class="questions-title">Questions?</h2>
+                            </div>
+                            <div class="questions-description-section">
+                                <p class="questions-description">
+                                    Got questions about our products, ingredients, or free sample program? Our skincare experts are here to help.
+                                    We offer personalized consultations, ingredient guidance, and can recommend the perfect products for your skin type.
+                                    Plus, we provide detailed information about our worldwide free delivery service and sample collection process.
+                                </p>
+                            </div>
+                            <div class="contact-button-container">
+                                <a href="#" class="contact-button">
+                                    <div class="contact-button-inner">
+                                        <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 2;">
+                                            <p class="contact-button-text">Contact</p>
+                                        </div>
+                                        <div class="contact-icons">
+                                            <div class="contact-icons-inner">
+                                                <div class="contact-icon">
+                                                    <svg viewBox="0 0 16 16" style="aspect-ratio: 1 / 1; color: rgb(255, 255, 255); cursor: pointer; fill: rgb(255, 255, 255); height: 100%; width: 100%;">
+                                                        <path d="M8.5 3.5L12 7H9v4H7V7H4l3.5-3.5z"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="contact-icon">
+                                                    <svg viewBox="0 0 16 16" style="aspect-ratio: 1 / 1; color: rgb(255, 255, 255); cursor: pointer; fill: rgb(255, 255, 255); height: 100%; width: 100%;">
+                                                        <path d="M8.5 3.5L12 7H9v4H7V7H4l3.5-3.5z"/>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="questions-background">
+                        <div class="questions-bg-filter">
+                            <div style="bottom: 0px; left: 0px; position: absolute; right: 0px; top: 0px;">
+                                <img
+                                    src="https://framerusercontent.com/images/qeNTBYcfed4Ezj4yiq3VHmV0dOQ.webp?scale-down-to=4096"
+                                    alt="Questions Background"
+                                    class="questions-bg-image"
+                                    width="6720"
+                                    height="4480"
+                                    loading="lazy">
+                            </div>
+                        </div>
+                        <div class="questions-overlay"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comprehensive FAQ About Free Samples -->
+            <section style="background: #000000; padding: 100px 16px; position: relative; color: white; border-top: 5px solid #28a745;">
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <div style="text-align: center; margin-bottom: 80px;">
+                        <h2 style="font-size: 42px; font-weight: 600; margin-bottom: 24px; font-family: 'Geist', sans-serif; letter-spacing: -1.5px;">
+                            Everything About Our FREE Skincare Sample Program
+                        </h2>
+                        <p style="font-size: 20px; line-height: 1.5; opacity: 0.95; max-width: 800px; margin: 0 auto; font-family: 'Geist', sans-serif;">
+                            Complete transparency about why we offer free samples, what you'll receive, and how our delivery works worldwide.
+                        </p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 32px;">
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 32px; border-radius: 16px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <h3 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; font-family: 'Geist', sans-serif;">
+                                What's Included in FREE Samples?
+                            </h3>
+                            <ul style="list-style: none; padding: 0; margin: 0; font-family: 'Geist', sans-serif; line-height: 1.6;">
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #4ade80; font-weight: bold; margin-top: 2px;">✓</span>
+                                    <span>7-14 day supply of any product (full-size trial)</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #4ade80; font-weight: bold; margin-top: 2px;">✓</span>
+                                    <span>Detailed usage instructions and skincare routine guide</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #4ade80; font-weight: bold; margin-top: 2px;">✓</span>
+                                    <span>Professional ingredient analysis for your skin type</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #4ade80; font-weight: bold; margin-top: 2px;">✓</span>
+                                    <span>24/7 skincare expert consultation access</span>
+                                </li>
+                                <li style="display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #4ade80; font-weight: bold; margin-top: 2px;">✓</span>
+                                    <span>Personalized routine recommendations based on results</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 32px; border-radius: 16px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <h3 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; font-family: 'Geist', sans-serif;">
+                                How Fast is FREE Delivery?
+                            </h3>
+                            <ul style="list-style: none; padding: 0; margin: 0; font-family: 'Geist', sans-serif; line-height: 1.6;">
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #60a5fa; font-weight: bold; margin-top: 2px;">•</span>
+                                    <span><strong>24 hours:</strong> Order processing and dispatch via express courier</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #60a5fa; font-weight: bold; margin-top: 2px;">•</span>
+                                    <span><strong>24-48 hours:</strong> Delivery to 180+ countries worldwide</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #60a5fa; font-weight: bold; margin-top: 2px;">•</span>
+                                    <span><strong>Real-time tracking:</strong> SMS and email updates throughout journey</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #60a5fa; font-weight: bold; margin-top: 2px;">•</span>
+                                    <span><strong>$0 shipping cost:</strong> Premium express service completely free</span>
+                                </li>
+                                <li style="display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #60a5fa; font-weight: bold; margin-top: 2px;">•</span>
+                                    <span><strong>Secure packaging:</strong> Discreet, eco-friendly, temperature-controlled</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 32px; border-radius: 16px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <h3 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; font-family: 'Geist', sans-serif;">
+                                Why Completely FREE?
+                            </h3>
+                            <ul style="list-style: none; padding: 0; margin: 0; font-family: 'Geist', sans-serif; line-height: 1.6;">
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #fbbf24; font-weight: bold; margin-top: 2px;">•</span>
+                                    <span><strong>Confidence in quality:</strong> We know our products deliver results</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #fbbf24; font-weight: bold; margin-top: 2px;">•</span>
+                                    <span><strong>Skin compatibility:</strong> Let your skin choose what works best</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #fbbf24; font-weight: bold; margin-top: 2px;">•</span>
+                                    <span><strong>Sustainable beauty:</strong> Reduce waste from unsuitable products</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #fbbf24; font-weight: bold; margin-top: 2px;">•</span>
+                                    <span><strong>Customer-first philosophy:</strong> Your satisfaction drives our success</span>
+                                </li>
+                                <li style="display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #fbbf24; font-weight: bold; margin-top: 2px;">•</span>
+                                    <span><strong>Long-term relationship:</strong> Building trust through transparency</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 32px; border-radius: 16px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <h3 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; font-family: 'Geist', sans-serif;">
+                                No Hidden Commitments
+                            </h3>
+                            <ul style="list-style: none; padding: 0; margin: 0; font-family: 'Geist', sans-serif; line-height: 1.6;">
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #ef4444; font-weight: bold; margin-top: 2px;">✗</span>
+                                    <span><strong>No subscriptions:</strong> One-time sample delivery only</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #ef4444; font-weight: bold; margin-top: 2px;">✗</span>
+                                    <span><strong>No payment required:</strong> Zero credit card or billing info needed</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #ef4444; font-weight: bold; margin-top: 2px;">✗</span>
+                                    <span><strong>No future obligations:</strong> Try samples with zero pressure</span>
+                                </li>
+                                <li style="margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #4ade80; font-weight: bold; margin-top: 2px;">✓</span>
+                                    <span><strong>Complete transparency:</strong> Honest ingredients, honest pricing</span>
+                                </li>
+                                <li style="display: flex; align-items: flex-start; gap: 8px;">
+                                    <span style="color: #4ade80; font-weight: bold; margin-top: 2px;">✓</span>
+                                    <span><strong>Your choice:</strong> Purchase only if you love the results</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 60px; padding: 40px; background: #28a745; border-radius: 20px; border: 3px solid white;">
+                        <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 16px; font-family: 'Geist', sans-serif; color: white;">
+                            Start Your Transformation Today
+                        </h3>
+                        <p style="font-size: 18px; line-height: 1.5; margin-bottom: 24px; opacity: 0.95; font-family: 'Geist', sans-serif; color: white;">
+                            Join over 50,000 people who've discovered their perfect skincare routine through our free sample program.
+                        </p>
+                        <a href="#" style="display: inline-flex; align-items: center; gap: 12px; background: white; color: #000000; padding: 16px 32px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 16px; font-family: 'Geist', sans-serif; transition: all 0.3s ease; box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
+                            <span>ORDER FREE SAMPLES NOW</span>
+                            <svg viewBox="0 0 16 16" style="fill: currentColor; width: 16px; height: 16px;">
+                                <path d="M8.5 3.5L12 7H9v4H7V7H4l3.5-3.5z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Footer Section -->
+            <footer class="footer-section">
+                <div class="footer-content">
+                    <a href="https://basalt.framer.website/" class="footer-logo">
+                        <div style="color: rgb(0, 0, 238); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 10;">
+                            <p class="footer-logo-text">©Basalt</p>
+                        </div>
+                    </a>
+                    <div class="footer-navigation">
+                        <div class="footer-nav-section">
+                            <div style="display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve;">
+                                <p class="footer-nav-title">(Navigate)</p>
+                            </div>
+                            <div class="footer-nav-links">
+                                <div class="footer-nav-link-container">
+                                    <a href="#" class="footer-nav-link">
+                                        <div class="footer-nav-link-inner">
+                                            <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 2;">
+                                                <p class="footer-nav-link-text">Home</p>
+                                            </div>
+                                            <div class="footer-nav-link-underline"></div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="footer-nav-link-container">
+                                    <a href="#" class="footer-nav-link">
+                                        <div class="footer-nav-link-inner">
+                                            <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 2;">
+                                                <p class="footer-nav-link-text">About</p>
+                                            </div>
+                                            <div class="footer-nav-link-underline"></div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="footer-nav-link-container">
+                                    <a href="#" class="footer-nav-link">
+                                        <div class="footer-nav-link-inner">
+                                            <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 2;">
+                                                <p class="footer-nav-link-text">Shop</p>
+                                            </div>
+                                            <div class="footer-nav-link-underline"></div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="footer-nav-link-container">
+                                    <a href="#" class="footer-nav-link">
+                                        <div class="footer-nav-link-inner">
+                                            <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 2;">
+                                                <p class="footer-nav-link-text">Articles</p>
+                                            </div>
+                                            <div class="footer-nav-link-underline"></div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-nav-section">
+                            <div style="display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve;">
+                                <p class="footer-nav-title">(Support)</p>
+                            </div>
+                            <div class="footer-nav-links">
+                                <div class="footer-nav-link-container">
+                                    <a href="#" class="footer-nav-link">
+                                        <div class="footer-nav-link-inner">
+                                            <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 2;">
+                                                <p class="footer-nav-link-text">Contact</p>
+                                            </div>
+                                            <div class="footer-nav-link-underline"></div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="footer-nav-link-container">
+                                    <a href="#" class="footer-nav-link">
+                                        <div class="footer-nav-link-inner">
+                                            <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 2;">
+                                                <p class="footer-nav-link-text">FAQ</p>
+                                            </div>
+                                            <div class="footer-nav-link-underline"></div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="footer-nav-link-container">
+                                    <a href="#" class="footer-nav-link">
+                                        <div class="footer-nav-link-inner">
+                                            <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 2;">
+                                                <p class="footer-nav-link-text">Privacy</p>
+                                            </div>
+                                            <div class="footer-nav-link-underline"></div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="footer-nav-link-container">
+                                    <a href="#" class="footer-nav-link">
+                                        <div class="footer-nav-link-inner">
+                                            <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve; z-index: 2;">
+                                                <p class="footer-nav-link-text">404</p>
+                                            </div>
+                                            <div class="footer-nav-link-underline"></div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Section in Footer -->
+                    <div style="background: #28a745; padding: 40px; border-radius: 16px; text-align: center; margin-left: 40px; border: 3px solid #000;">
+                        <h3 style="color: white; font-size: 24px; font-weight: 600; margin-bottom: 16px; font-family: 'PT Mono', monospace; text-transform: uppercase;">
+                            Start Your Free Trial
+                        </h3>
+                        <p style="color: white; font-size: 16px; margin-bottom: 24px; opacity: 0.95;">
+                            Get all 3 products as FREE samples.<br>No commitments, just pure skincare magic.
+                        </p>
+                        <a href="#bestsellers" style="background: white; color: #28a745; border: none; padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: 600; text-decoration: none; font-family: 'PT Mono', monospace; text-transform: uppercase; display: inline-block; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='translateY(0px)'; this.style.boxShadow='none';">
+                            Claim Your Free Samples
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="footer-newsletter">
+                        <div class="footer-newsletter-header">
+                            <div style="display: flex; flex-direction: column; justify-content: flex-start; overflow-wrap: break-word; position: relative; white-space: pre-wrap; white-space-collapse: preserve; width: 100%; word-break: break-word; word-wrap: break-word;">
+                                <p class="footer-newsletter-title">Subscribe to our newsletter</p>
+                            </div>
+                        </div>
+                        <form class="footer-newsletter-form">
+                            <label class="footer-newsletter-label">
+                                <div class="footer-newsletter-input-container">
+                                    <input
+                                        type="email"
+                                        required
+                                        name="Email"
+                                        placeholder="Your email"
+                                        value=""
+                                        class="footer-newsletter-input">
+                                </div>
+                            </label>
+                            <div class="footer-newsletter-button-container">
+                                <button type="submit" tabindex="0" class="footer-newsletter-button">
+                                    <div style="cursor: pointer; display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-align: center; text-wrap: nowrap; user-select: none; white-space: pre; white-space-collapse: preserve;">
+                                        <p class="footer-newsletter-button-text">Join</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-bottom-info">
+                    <div class="footer-bottom-left">
+                        <div class="footer-location">
+                            <div style="display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve;">
+                                <p class="footer-location-text">Los Angeles /</p>
+                            </div>
+                            <div class="footer-time">16:55:18</div>
+                        </div>
+                        <div class="footer-bottom-right">
+                            <div style="display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve;">
+                                <p class="footer-credit">
+                                    <a target="_blank" rel="noopener" href="https://www.flowit.supply/" class="footer-credit-link">
+                                        By Flowit Supply
+                                    </a>
+                                </p>
+                            </div>
+                            <div style="display: flex; flex-direction: column; justify-content: flex-start; position: relative; text-wrap: nowrap; white-space: pre; white-space-collapse: preserve;">
+                                <p class="footer-copyright">©2025 Basalt All Rights Reserved</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <div class="page-background">
+            <div style="bottom: 0px; left: 0px; position: absolute; right: 0px; top: 0px;"></div>
+        </div>
+    </div>
+
+    <!-- Cart System -->
+    <div class="cart-icon" onclick="toggleCart()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7ZM9 8V17H11V8H9ZM13 8V17H15V8H13Z"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <div class="cart-dropdown" id="cartDropdown" style="position: fixed; top: 90px; right: 20px; background: white; border: 3px solid #000; border-radius: 12px; width: 400px; max-height: 500px; overflow-y: auto; z-index: 999; display: none; box-shadow: 0 8px 32px rgba(0,0,0,0.2);">
+        <div style="padding: 20px; border-bottom: 2px solid #000; background: #f8f9fa;">
+            <h3 style="margin: 0; font-family: 'PT Mono', monospace; text-transform: uppercase;">Shopping Cart</h3>
+        </div>
+        <div id="cartItems" style="padding: 20px;">
+            <p style="text-align: center; color: #666; padding: 20px;">Your cart is empty</p>
+        </div>
+        <div style="padding: 20px; border-top: 2px solid #000; background: #f8f9fa; text-align: center;">
+            <div style="font-size: 18px; font-weight: 600; margin-bottom: 10px; font-family: 'PT Mono', monospace;">Total: $<span id="cartTotal">0.00</span></div>
+            <button onclick="checkout()" style="background: #28a745; color: white; border: none; padding: 15px 30px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 15px; font-family: 'PT Mono', monospace; text-transform: uppercase;">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // Load cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('basketCart')) || [];
+
+        // Update cart display on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+        });
+
+        function saveCart() {
+            localStorage.setItem('basketCart', JSON.stringify(cart));
+        }
+
+        function addToCart(id, name, price, image) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, image, quantity: 1 });
+            }
+            updateCartDisplay();
+            saveCart();
+            showCartNotification();
+        }
+
+        function addAllToCart() {
+            // Check if all products are already in cart
+            const requiredProducts = ['claro', 'basaltic', 'mineraluxe'];
+            const allProductsInCart = requiredProducts.every(id => cart.some(item => item.id === id));
+
+            if (allProductsInCart) {
+                showCartNotification('All products are already in your cart!');
+                return;
+            }
+
+            const products = [
+                { id: 'claro', name: 'Claro - Advanced Brightening Serum', price: 79.00, image: 'https://framerusercontent.com/images/3LsPLOroRlhjNPhPVho888gc.jpg?scale-down-to=1024' },
+                { id: 'basaltic', name: 'Basaltic - Deep Purification Mask', price: 39.00, image: 'https://framerusercontent.com/images/tNAp07LRPUtEkhymSWBIRkBXHjs.jpg?scale-down-to=1024' },
+                { id: 'mineraluxe', name: 'Mineraluxe - 24-Hour Hydration Complex', price: 29.00, image: 'https://framerusercontent.com/images/EKPhFpbKX5pKMDeDeyw2xxi4r4.jpg?scale-down-to=1024' }
+            ];
+
+            // Add only products that aren't already in cart
+            products.forEach(product => {
+                if (!cart.some(item => item.id === product.id)) {
+                    cart.push({ ...product, quantity: 1 });
+                }
+            });
+
+            updateCartDisplay();
+            saveCart();
+            showCartNotification('All 3 products added! Bundle discount applied!');
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartDisplay();
+            saveCart();
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Your cart is empty</p>';
+                cartTotal.textContent = '0.00';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div style="display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee;">
+                        <img src="${item.image}" alt="${item.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px; margin-right: 15px;" onError="this.style.display='none'">
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; margin-bottom: 5px; font-family: 'PT Mono', monospace; text-transform: uppercase; font-size: 14px;">${item.name}</div>
+                            <div style="color: #28a745; font-weight: 600; font-family: 'PT Mono', monospace; font-size: 12px;">$${item.price.toFixed(2)} x ${item.quantity}</div>
+                        </div>
+                        <button onclick="removeFromCart('${item.id}')" style="background: #dc3545; color: white; border: none; border-radius: 4px; padding: 5px 10px; cursor: pointer; font-size: 12px;">Remove</button>
+                    </div>
+                `).join('');
+
+                let total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+                // Apply bundle discount if all 3 products are in cart
+                if (cart.length === 3 && cart.every(item => ['claro', 'basaltic', 'mineraluxe'].includes(item.id))) {
+                    total = 129.00; // Bundle price
+                }
+
+                cartTotal.textContent = total.toFixed(2);
+            }
+        }
+
+        function toggleCart() {
+            const cartDropdown = document.getElementById('cartDropdown');
+            cartDropdown.style.display = cartDropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert('Proceeding to checkout... Total: $' + document.getElementById('cartTotal').textContent);
+        }
+
+        function showCartNotification(message = 'Product added to cart!') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                z-index: 1001;
+                font-family: 'PT Mono', monospace;
+                font-weight: 600;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Close cart when clicking outside
+        document.addEventListener('click', function(event) {
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartDropdown = document.getElementById('cartDropdown');
+
+            if (!cartIcon.contains(event.target) && !cartDropdown.contains(event.target)) {
+                cartDropdown.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>
